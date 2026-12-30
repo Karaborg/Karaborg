@@ -1,0 +1,5 @@
+Devicon (MIT): ansible, argocd, aws, bash, docker, elasticsearch, git, grafana, groovy, helm, jenkins, kafka, kubernetes, linux, opentelemetry, postgresql, prometheus, python, redis, terraform
+Simple Icons (CC0): nginx, openshift
+Gilbarbara Logos (CC0): dynatrace, flink, opensearch
+CNCF artwork: harbor, keycloak
+The logos are trademarks of their owners.
