@@ -1,0 +1,45 @@
+title: Jenkins Deployment Orchestrator, Furkan Cırıt
+description: Ein Jenkins-Job, der viele Services baut, veröffentlicht, deployt und prüft, konfiguriert in YAML.
+---
+<article>
+<header class="wrap case">
+  <h1>Jenkins Deployment Orchestrator</h1>
+  <p class="intro">Ein Jenkins-Job, der viele Services baut, veröffentlicht, deployt und prüft. Welche Services wohin gehen, steht vollständig in YAML.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/jenkins-deployment-orchestrator">Code ansehen</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/orchestrator.webp"><img src="/img/orchestrator.webp" srcset="/img/orchestrator-840.webp 840w, /img/orchestrator.webp 1672w" sizes="92vw" width="1672" height="941" alt="Ablauf: Auswahl der Services, Build, Container-Images, Helm-Update, ArgoCD, dann Kubernetes oder On-Premises"></a>
+  <figcaption>Der Weg von der Auswahl der Services bis zum laufenden Deployment.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Technik</dt><dd>Jenkins, Groovy, Helm, ArgoCD</dd></div>
+  <div><dt>Umfang</dt><dd>18 Groovy-Dateien, rund 4.800 Zeilen</dd></div>
+  <div><dt>Status</dt><dd>Öffentliche Referenzversion mit Beispielkonfiguration</dd></div>
+</dl>
+<div class="prose">
+<h2>Das Problem</h2>
+<p>Ein Release mehrerer Services bedeutet meist mehrere Jobs, und jemand muss die richtige Reihenfolge im Kopf haben. Hier fragt ein einziger Job nach der Umgebung und den Services und regelt den Rest selbst.</p>
+<h2>Was der Job für Sie entscheidet</h2>
+<ul>
+<li><strong>Builds laufen parallel,</strong> kein Service wartet auf den anderen.</li>
+<li><strong>Ein fehlgeschlagener Build stoppt das Release.</strong> Mit Force Deploy entfällt nur der betroffene Service, die übrigen laufen weiter.</li>
+<li><strong>Die Umgebung bestimmt den Weg.</strong> Bei Kubernetes-Zielen werden die Helm Values aktualisiert und ein ArgoCD Sync ausgeführt. On-Premises-Ziele starten ihre eigenen Deploy-Jobs.</li>
+<li><strong>Auch ein Dry Run prüft etwas.</strong> Bei Kubernetes stellt er sicher, dass Helm-Repository, Branch und Chart-Dateien vorhanden sind, und ändert nichts.</li>
+<li><strong>Mit dem Sync ist es nicht getan.</strong> Der Job vergleicht den Image-Tag in ArgoCD mit dem gewünschten und führt danach einen Health Check aus.</li>
+</ul>
+<h2>Einen Service hinzufügen</h2>
+<p>Ein neuer Service braucht ein paar Zeilen im Katalog, keinen neuen Groovy-Code:</p>
+<pre><code>services:
+  SERVICE_API:
+    displayName: API service
+    imageName: example-api
+    type: backend
+    configurationTarget: api</code></pre>
+<h2>Was noch fehlt</h2>
+<p>Tag Check und Health Check funktionieren nur für ArgoCD-Ziele. Für On-Premises-Ziele sind sie noch Platzhalter.</p>
+<p>In der <a href="/de/#pipeline">Simulation</a> sehen Sie diese Regeln in Aktion.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Weitere Projekte"><a href="/de/projects/terraform-argocd-provisioning/">Weiter: Terraform ArgoCD Provisioning</a> <a href="/de/#projects">Alle Projekte</a></nav>

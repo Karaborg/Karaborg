@@ -1,0 +1,43 @@
+title: Observability Infrastructure Automation, Furkan Cırıt
+description: Ansible rollt Grafana Alloy aus, um Logs an Loki zu senden, und Terraform verwaltet Grafana.
+---
+<article>
+<header class="wrap case">
+  <h1>Observability Infrastructure Automation</h1>
+  <p class="intro">Ansible rollt Grafana Alloy aus, um Logs an Loki zu senden. Terraform verwaltet die Grafana-Seite: Dashboards, Alerts und Ruhezeiten.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/observability-infrastructure-automation">Code ansehen</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/observability.webp"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="92vw" width="1536" height="1024" alt="Referenzarchitektur mit Anwendungen, Grafana Alloy, Prometheus, Loki, Tempo und Grafana"></a>
+  <figcaption>Die vollständige Referenzarchitektur. Umgesetzt sind hier der Weg der Logs und die Grafana-Resources.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Technik</dt><dd>Ansible, Terraform, Grafana Alloy, Loki</dd></div>
+  <div><dt>Umgebungen</dt><dd>Development, Staging, Production</dd></div>
+  <div><dt>Lizenz</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Das Problem</h2>
+<p>Ein Log-Agent läuft direkt neben der Anwendung, die er überwacht. Gerät er außer Kontrolle, kann das Monitoring selbst den Ausfall verursachen. Deshalb hat dieser Agent Limits.</p>
+<h2>So bleibt der Agent schlank</h2>
+<ul>
+<li><strong>systemd setzt das Budget durch:</strong> standardmäßig 256 MB Arbeitsspeicher, 20 % CPU und 128 Tasks.</li>
+<li><strong>Er beginnt am Ende jeder Datei,</strong> damit der erste Rollout Loki nicht mit alten Logs überflutet.</li>
+<li><strong>Lange Zeilen werden bei 256 KiB gekürzt</strong> und als gekürzt markiert.</li>
+<li><strong>Er läuft ohne Root.</strong> Root wird nur gebraucht, um den Service zu installieren und zu verwalten.</li>
+</ul>
+<pre><code>[Service]
+User={{ monitoring_owner }}
+Restart=on-failure
+MemoryLimit={{ alloy_memory_limit }}
+CPUQuota={{ alloy_cpu_quota }}
+TasksMax={{ alloy_tasks_max }}</code></pre>
+<h2>Zwei Tools, eine klare Grenze</h2>
+<p>Für die Hosts ist Ansible zuständig, für Grafana Terraform. Eine Änderung am Dashboard berührt also nie einen Server. Auch die Ruhezeiten sind Code: Der Availability-Alert ist außerhalb von 09:00–18:00 Uhr und am Wochenende stummgeschaltet, nach Istanbuler Zeit.</p>
+<h2>Was noch fehlt</h2>
+<p>Die Role für den OpenTelemetry Java Agent ist bisher nur ein Gerüst, die Jenkins-Pipeline ist geplant. Die Server für Loki, Prometheus, Tempo und Grafana müssen bereits vorhanden sein.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Weitere Projekte"><a href="/de/projects/edgedeck/">Weiter: EdgeDeck</a> <a href="/de/#projects">Alle Projekte</a></nav>

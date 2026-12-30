@@ -1,0 +1,235 @@
+title: Furkan Cırıt, Senior Platform / DevOps Engineer
+description: Senior Platform / DevOps Engineer in Istanbul. Projekte zu Kubernetes, GitOps, CI/CD und Observability, mit einsehbarem Code.
+kind: home
+---
+<section class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/img/bosphorus-phone.webp">
+    <img src="/img/bosphorus.webp" width="2056" height="765" alt="Die Bosporus-Brücke in Istanbul kurz nach Sonnenuntergang" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <h1>Furkan Cırıt</h1>
+    <p class="role">Senior Platform / DevOps Engineer, Istanbul</p>
+    <p>Ich baue Deployment-Pipelines und betreibe die Systeme, auf die sie deployen. Seit sechs Jahren arbeite ich mit Produktionsumgebungen in Telekommunikation, Zahlungsverkehr und Luftfahrt.</p>
+    <p class="actions"><a class="button" href="#projects">Projekte ansehen</a> <a href="#contact">Kontakt aufnehmen</a></p>
+  </div>
+</section>
+
+<section class="wrap index" id="projects">
+  <h2>Fünf Projekte, mit Code</h2>
+  <ul>
+    <li><a href="/de/projects/jenkins-deployment-orchestrator/"><strong>Jenkins deployment orchestrator</strong><span>Ein Job, der viele Services baut und deployt</span><span class="with">Jenkins, Groovy, Helm, ArgoCD</span></a></li>
+    <li><a href="/de/projects/terraform-argocd-provisioning/"><strong>ArgoCD provisioning</strong><span>ArgoCD-Applications als Code</span><span class="with">Terraform, Jenkins, ArgoCD</span></a></li>
+    <li><a href="/de/projects/observability-infrastructure-automation/"><strong>Observability automation</strong><span>Ein Log-Agent mit festen Limits auf jedem Host</span><span class="with">Ansible, Grafana Alloy, Loki</span></a></li>
+    <li><a href="/de/projects/homelab-network-stack/"><strong>Homelab network stack</strong><span>Privates DNS und VPN aus einem Skript</span><span class="with">Docker, Pi-hole, Unbound, WireGuard</span></a></li>
+    <li><a href="/de/projects/edgedeck/"><strong>EdgeDeck</strong><span>Ein Bedienfeld für den Linux-Desktop</span><span class="with">Python, GTK 4, Flatpak</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap run" id="pipeline">
+  <div class="lead">
+    <h2>Testen Sie meine Pipeline</h2>
+    <div>
+      <p>Ich habe eine Jenkins Library entworfen, die viele Services aus einem Job baut und deployt, und eine Referenzversion davon veröffentlicht. Hier läuft ihre Entscheidungslogik mit Beispiel-Services in Ihrem Browser.</p>
+      <p><a href="/de/projects/jenkins-deployment-orchestrator/">So funktioniert der Orchestrator</a></p>
+    </div>
+  </div>
+  <form class="sim" id="sim">
+    <div class="controls">
+      <fieldset><legend>Umgebung</legend>
+        <label><input type="radio" name="env" value="staging" checked> <span>Staging <small>Kubernetes</small></span></label>
+        <label><input type="radio" name="env" value="development"> <span>Development <small>on-premises</small></span></label>
+      </fieldset>
+      <fieldset><legend>Services</legend>
+        <label><input type="checkbox" name="svc" value="example-api" checked> <span>example-api</span></label>
+        <label><input type="checkbox" name="svc" value="example-worker" checked> <span>example-worker</span></label>
+        <label><input type="checkbox" name="svc" value="example-web" checked> <span>example-web</span></label>
+      </fieldset>
+      <fieldset><legend>Was wäre, wenn</legend>
+        <label><input type="checkbox" name="fail"> <span>Der Worker-Build schlägt fehl</span></label>
+        <label><input type="checkbox" name="force"> <span>Force Deploy ist aktiv</span></label>
+        <label><input type="checkbox" name="dry"> <span>Es ist ein Dry Run</span></label>
+      </fieldset>
+      <button class="button" type="submit">Pipeline starten</button>
+    </div>
+    <div class="output">
+      <ol class="stages" id="stages"></ol>
+      <p class="result" id="result" role="status">Wählen Sie Optionen und starten Sie die Pipeline.</p>
+      <pre id="log" tabindex="0" aria-label="Pipeline-Log"></pre>
+    </div>
+  </form>
+  <p class="note">Eine Simulation. Es wird nichts gebaut oder deployt.</p>
+</section>
+
+<section class="wrap work big-left">
+  <a class="shot" href="/de/projects/terraform-argocd-provisioning/"><img src="/img/terraform-argocd.webp" srcset="/img/terraform-argocd-840.webp 840w, /img/terraform-argocd.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Konzeptdiagramm: von GitHub über Jenkins, Terraform und ArgoCD zu Kubernetes"></a>
+  <div>
+    <h2>ArgoCD-Applications, mit Terraform erstellt</h2>
+    <p>Niemand klickt sich durch die ArgoCD-Oberfläche. Jenkins erstellt einen Plan, wendet genau diesen Plan an und hält den State für jedes Projekt getrennt.</p>
+    <p>Destroy braucht eine zweite, ausdrückliche Bestätigung. Fehlt sie, stoppt der Job, bevor Terraform startet.</p>
+    <p><a href="/de/projects/terraform-argocd-provisioning/">Mehr zum Provisioning</a></p>
+  </div>
+</section>
+
+<section class="wrap work big-right">
+  <div>
+    <h2>Ein Log-Agent mit festem Budget</h2>
+    <p>Ansible installiert Grafana Alloy auf Linux-Hosts und schickt deren Logs an Loki. Der Agent hat feste Limits und kann der überwachten Anwendung daher nicht die Ressourcen wegnehmen.</p>
+    <figure class="proof">
+      <pre tabindex="0" aria-label="Standardlimits in der Ansible Role"><span>alloy_memory_limit:</span> "256M"
+<span>alloy_cpu_quota:</span> "20%"
+<span>alloy_tasks_max:</span> 128
+<span>alloy_max_log_line_size:</span> "256KiB"</pre>
+      <figcaption>Die Standardwerte in der Ansible Role. Die ersten drei setzt systemd durch, längere Log-Zeilen kürzt Alloy.</figcaption>
+    </figure>
+    <p><a href="/de/projects/observability-infrastructure-automation/">Mehr zur Log-Pipeline</a></p>
+  </div>
+  <a class="shot" href="/de/projects/observability-infrastructure-automation/"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="(max-width: 900px) 92vw, 58vw" width="1536" height="1024" loading="lazy" alt="Referenzarchitektur: Anwendungen senden Telemetrie an Grafana Alloy, von dort geht sie an Prometheus, Loki und Tempo und wird in Grafana angezeigt"></a>
+</section>
+
+<section class="wrap work big-left">
+  <a class="shot" href="/de/projects/homelab-network-stack/"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Überblick über den Homelab-Stack: Docker Compose, Pi-hole, Unbound und WireGuard"></a>
+  <div>
+    <h2>Ein privates Heimnetz aus einem Skript</h2>
+    <p>Pi-hole filtert DNS, Unbound löst Anfragen ohne fremden Resolver auf, und WireGuard bringt Sie von unterwegs ins Heimnetz. Das Ganze läuft auf einem Raspberry Pi 5 oder einem x86-Rechner.</p>
+    <p>Das Installationsskript erzeugt Schlüssel und Passwörter direkt auf dem Gerät. Das VPN startet ohne einen einzigen Client.</p>
+    <p><a href="/de/projects/homelab-network-stack/">Mehr zum Homelab</a></p>
+  </div>
+</section>
+
+<section class="deck">
+  <div class="wrap lead">
+    <h2>EdgeDeck, ein Bedienfeld für den Linux-Desktop</h2>
+    <div>
+      <p>Mein umfangreichstes Produkt. Es macht aus einem freien Bildschirm ein Panel für Systemwerte, Server und AWS, mit 23 Plugins. Kostenlos, Open Source und per Flatpak installierbar.</p>
+      <p>Ich gebe die Richtung vor, teste und reviewe. Der Großteil des Codes ist mit Claude Code geschrieben.</p>
+      <p class="links"><a class="button" href="https://edgedeck.karaborg.com/de/">edgedeck.karaborg.com besuchen</a> <a href="/de/projects/edgedeck/">So ist es gebaut</a></p>
+    </div>
+  </div>
+  <div class="wrap panel" id="deck">
+    <a class="screen" href="https://edgedeck.karaborg.com/demo/" aria-label="EdgeDeck-Demo öffnen"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-aws-1600.webp"><img src="/img/edgedeck-aws.webp" width="2560" height="720" loading="lazy" alt="EdgeDeck mit einem AWS-Beispielnetz: Load Balancer, öffentliche und private Subnets und EC2-Instanzen"></picture></a>
+    <div class="picks" role="group" aria-label="Anzeige des Panels wählen">
+      <button type="button" aria-pressed="true" data-img="aws" data-alt="EdgeDeck mit einem AWS-Beispielnetz: Load Balancer, öffentliche und private Subnets und EC2-Instanzen">AWS-Netz</button>
+      <button type="button" aria-pressed="false" data-img="servers" data-alt="EdgeDeck mit CPU, Arbeitsspeicher und Festplatte von drei Beispielservern">Server</button>
+      <button type="button" aria-pressed="false" data-img="pihole" data-alt="EdgeDeck mit Pi-hole-Anfragen und blockierten Domains, Beispieldaten">Pi-hole</button>
+      <button type="button" aria-pressed="false" data-img="claude" data-alt="EdgeDeck mit Claude-Code-Sitzungen, Beispieldaten">Claude Code</button>
+      <button type="button" aria-pressed="false" data-img="panel" data-alt="EdgeDeck-Hauptansicht: Uhr, Wetter, CPU, GPU, Arbeitsspeicher und Medien">Hauptansicht</button>
+      <span>Beispieldaten. <a href="https://edgedeck.karaborg.com/demo/">Live-Demo ausprobieren</a></span>
+    </div>
+  </div>
+</section>
+
+<img class="dawn" src="/img/dawn.svg" width="1600" height="640" loading="lazy" alt="">
+
+<div class="day">
+<section class="wrap jobs" id="experience">
+  <h2>Berufserfahrung</h2>
+  <ul class="years">
+    <li class="m36"><a href="#i2i"><strong>i2i Systems</strong>2020</a></li>
+    <li class="m18"><a href="#turkcell"><strong>Turkcell</strong>2023</a></li>
+    <li class="m9"><a href="#thy"><strong>Turkish Airlines</strong>2024</a></li>
+    <li class="m21"><a href="#etiya"><strong>Etiya</strong>2025</a></li>
+  </ul>
+  <ol>
+    <li id="etiya">
+      <div><h3>Etiya</h3><p>Senior DevOps Specialist</p><p class="when">Mär 2025 – Dez 2026</p></div>
+      <ul>
+        <li>Zentrale Jenkins-Pipeline für parallele Builds und Deployments entworfen, für Kubernetes auf AWS und On-Premises.</li>
+        <li>ArgoCD-Applications sowie Grafana-Dashboards, Alerts und Policies mit Terraform als Code verwaltet.</li>
+        <li>Metriken, Logs, Traces und Profiling mit Prometheus, Loki, Tempo, Pyroscope und OpenTelemetry aufgebaut und betreut.</li>
+        <li>Den Lebenszyklus der Container-Images verantwortet: AMD64- und ARM64-Builds, Harbor, Übertragung nach ECR und Behebung der von Wiz gemeldeten CVEs.</li>
+        <li>Incident-Analysen in den Bereichen Anwendung, Netzwerk, Authentifizierung und Storage geleitet.</li>
+      </ul>
+    </li>
+    <li id="thy">
+      <div><h3>Turkish Airlines, Turkish Technology</h3><p>Senior Site Reliability Engineer</p><p class="when">Jul 2024 – Mär 2025</p></div>
+      <ul>
+        <li>Apache Kafka für Produktionsdaten mit hohem Durchsatz betreut, einschließlich Monitoring des Consumer Lag.</li>
+        <li>Kritische Systeme bei Incidents und Root Cause Analysis mit Prometheus, Grafana und Dynatrace unterstützt.</li>
+      </ul>
+    </li>
+    <li id="turkcell">
+      <div><h3>Turkcell, Paycell</h3><p>Senior System Engineer</p><p class="when">Jan 2023 – Jun 2024</p></div>
+      <ul>
+        <li>Kommerzielle Monitoring-Funktionen durch InfluxDB und Python ersetzt und so die Toolkosten gesenkt.</li>
+        <li>Betriebsaufgaben mit Jenkins und internen Tools automatisiert.</li>
+      </ul>
+    </li>
+    <li id="i2i">
+      <div><h3>i2i Systems</h3><p>QA Specialist / DevOps Engineer</p><p class="when">Jan 2020 – Jan 2023</p></div>
+      <ul>
+        <li>CI/CD-Pipelines und Bash-Automatisierung für Kafka und den Produktionsbetrieb entwickelt.</li>
+        <li>Monitoring mit Prometheus und Grafana eingeführt.</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="edu">Bachelor in Software Engineering, Bahçeşehir-Universität, 2019. Türkisch (Muttersprache), Englisch (berufliche Sprachkenntnisse).</p>
+</section>
+
+<section class="wrap tools" id="tools">
+  <h2>Womit ich arbeite</h2>
+  <dl>
+    <div><dt>Plattform</dt><dd><ul>
+      <li><img src="/icons/kubernetes.svg" width="34" height="34" alt="" loading="lazy"><span>Kubernetes</span></li>
+      <li><img src="/icons/openshift.svg" width="34" height="34" alt="" loading="lazy"><span>OpenShift</span></li>
+      <li><img src="/icons/docker.svg" width="34" height="34" alt="" loading="lazy"><span>Docker</span></li>
+      <li><img src="/icons/helm.svg" width="34" height="34" alt="" loading="lazy"><span>Helm</span></li>
+      <li><img src="/icons/aws.svg" width="34" height="34" alt="" loading="lazy"><span>AWS</span></li>
+      <li><img src="/icons/linux.webp" width="34" height="34" alt="" loading="lazy"><span>Linux</span></li>
+      <li><img src="/icons/nginx.svg" width="34" height="34" alt="" loading="lazy"><span>Nginx</span></li>
+      <li class="plain">TLS und PKI</li>
+    </ul></dd></div>
+    <div><dt>Delivery</dt><dd><ul>
+      <li><img src="/icons/jenkins.svg" width="34" height="34" alt="" loading="lazy"><span>Jenkins</span></li>
+      <li><img src="/icons/groovy.svg" width="34" height="34" alt="" loading="lazy"><span>Groovy</span></li>
+      <li><img src="/icons/argocd.svg" width="34" height="34" alt="" loading="lazy"><span>ArgoCD</span></li>
+      <li><img src="/icons/git.svg" width="34" height="34" alt="" loading="lazy"><span>Git</span></li>
+    </ul></dd></div>
+    <div><dt>Automatisierung</dt><dd><ul>
+      <li><img src="/icons/terraform.svg" width="34" height="34" alt="" loading="lazy"><span>Terraform</span></li>
+      <li><img src="/icons/ansible.svg" width="34" height="34" alt="" loading="lazy"><span>Ansible</span></li>
+      <li><img src="/icons/bash.svg" width="34" height="34" alt="" loading="lazy"><span>Bash</span></li>
+      <li><img src="/icons/python.svg" width="34" height="34" alt="" loading="lazy"><span>Python</span></li>
+    </ul></dd></div>
+    <div><dt>Observability</dt><dd><ul>
+      <li><img src="/icons/prometheus.svg" width="34" height="34" alt="" loading="lazy"><span>Prometheus</span></li>
+      <li><img src="/icons/grafana.svg" width="34" height="34" alt="" loading="lazy"><span>Grafana<small>Loki, Tempo, Pyroscope, Alloy</small></span></li>
+      <li><img src="/icons/opentelemetry.svg" width="34" height="34" alt="" loading="lazy"><span>OpenTelemetry</span></li>
+      <li><img src="/icons/opensearch.svg" width="34" height="34" alt="" loading="lazy"><span>OpenSearch</span></li>
+      <li><img src="/icons/elasticsearch.svg" width="34" height="34" alt="" loading="lazy"><span>Elasticsearch</span></li>
+      <li><img src="/icons/dynatrace.svg" width="34" height="34" alt="" loading="lazy"><span>Dynatrace</span></li>
+    </ul></dd></div>
+    <div><dt>Images und Zugriff</dt><dd><ul>
+      <li><img src="/icons/harbor.svg" width="34" height="34" alt="" loading="lazy"><span>Harbor</span></li>
+      <li><img src="/icons/aws.svg" width="34" height="34" alt="" loading="lazy"><span>AWS ECR</span></li>
+      <li><img src="/icons/keycloak.svg" width="34" height="34" alt="" loading="lazy"><span>Keycloak<small>OAuth2, OIDC</small></span></li>
+      <li class="plain">Wiz, AMD64- und ARM64-Builds</li>
+    </ul></dd></div>
+    <div><dt>Daten und Messaging</dt><dd><ul>
+      <li><img src="/icons/kafka.svg" width="34" height="34" alt="" loading="lazy"><span>Apache Kafka</span></li>
+      <li><img src="/icons/flink.webp" width="34" height="34" alt="" loading="lazy"><span>Apache Flink</span></li>
+      <li><img src="/icons/redis.svg" width="34" height="34" alt="" loading="lazy"><span>Redis</span></li>
+      <li><img src="/icons/postgresql.svg" width="34" height="34" alt="" loading="lazy"><span>PostgreSQL</span></li>
+      <li class="plain">ActiveMQ Artemis</li>
+    </ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap earlier">
+  <h2>Frühere Experimente</h2>
+  <ul>
+    <li><a href="https://github.com/Karaborg/k8s-charts">k8s-charts</a><p>Ein lokaler Kind-Cluster mit Ingress, MongoDB, Prometheus und Grafana, komplett über Helm Values konfiguriert. 2025</p></li>
+    <li><a href="https://github.com/Karaborg/monitoring-playground">monitoring-playground</a><p>Wechselkursdaten über Kafka nach InfluxDB, OpenSearch und Grafana, zum Üben. 2024</p></li>
+    <li><a href="https://github.com/Karaborg/ApacheFlink-Kafka-Postgre">ApacheFlink-Kafka-Postgre</a><p>Kafka, Flink und PostgreSQL verbunden, um Streaming auszuprobieren. 2023</p></li>
+    <li><a href="https://github.com/Karaborg/SmartRoom">SmartRoom</a><p>Ein Raspberry Pi, eine Relaisplatine und Node.js, um Geräte im Zimmer zu schalten. 2020</p></li>
+  </ul>
+  <p><a href="https://github.com/Karaborg?tab=repositories">Alle Repositories auf GitHub</a></p>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2>Suchen Sie jemanden für Ihre Plattform?</h2>
+  <p>Schreiben Sie mir zu Stellen in den Bereichen Plattform, DevOps oder Cloud, am besten auf Englisch.</p>
+  <!-- contact -->
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/furkancirit/">Auf LinkedIn schreiben</a> <a href="https://github.com/Karaborg">Mein GitHub-Profil</a></p>
+</section>
+</div>

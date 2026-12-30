@@ -7,9 +7,7 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{url}}">
-<link rel="alternate" hreflang="en" href="{{en}}">
-<link rel="alternate" hreflang="tr" href="{{tr}}">
-<link rel="alternate" hreflang="x-default" href="{{en}}">
+{{alternates}}
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:locale" content="{{locale}}">
@@ -31,8 +29,11 @@
     <a href="{{home}}#experience">{{experience}}</a>
     <a href="{{home}}#tools">{{tools}}</a>
     <a href="{{home}}#contact">{{contact}}</a>
-    <a class="lang" href="{{there}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{other_name}}" title="{{other_name}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.8 4.2 6 4.2 9.5s-1.2 6.7-4.2 9.5c-3-2.8-4.2-6-4.2-9.5S9 5.3 12 2.5z"/></svg><span>{{code}}</span></a>
   </nav>
+  <details class="lang" id="lang">
+    <summary aria-label="{{language}}: {{name}}">{{flag}}<span>{{code}}</span><svg class="chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary>
+    <ul>{{choices}}</ul>
+  </details>
 </div></header>
 <main id="main">
 {{body}}

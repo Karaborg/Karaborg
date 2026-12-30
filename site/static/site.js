@@ -1,5 +1,5 @@
-// Turkish text for what the script writes. Stage names and log lines stay in English, as in Jenkins.
-const TR = {
+// Translations of what the script writes. Stage names and log lines stay in English, as in Jenkins.
+const TEXT = { tr: {
   "stopped": "durdu", "failed": "başarısız", "one dropped": "biri elendi", "in parallel": "paralel", "skipped": "atlandı", "off here": "burada kapalı",
   "check only": "yalnızca kontrol", "dry run": "dry run", "own jobs": "kendi job'ları", "not built yet": "henüz yok",
   "Running…": "Çalışıyor…",
@@ -8,8 +8,17 @@ const TR = {
   "Nothing was deployed: the only selected service failed to build.": "Hiçbir şey deploy edilmedi: seçilen tek servisin build'i başarısız oldu.",
   "Dry run finished. Nothing was deployed.": "Dry run bitti. Hiçbir şey deploy edilmedi.",
   "Options changed. Run it again to see the result.": "Seçenekler değişti. Sonucu görmek için yeniden çalıştırın.",
-};
-const turkish = document.documentElement.lang === "tr", t = text => turkish && TR[text] || text;
+}, de: {
+  "stopped": "gestoppt", "failed": "fehlgeschlagen", "one dropped": "einer entfällt", "in parallel": "parallel", "skipped": "übersprungen", "off here": "hier aus",
+  "check only": "nur Prüfung", "dry run": "Dry Run", "own jobs": "eigene Jobs", "not built yet": "noch offen",
+  "Running…": "Läuft…",
+  "Stopped: there is nothing to deploy. Select a service.": "Gestoppt: Es gibt nichts zu deployen. Wählen Sie einen Service aus.",
+  "Stopped: one build failed, so nothing was deployed.": "Gestoppt: Ein Build ist fehlgeschlagen, daher wurde nichts deployt.",
+  "Nothing was deployed: the only selected service failed to build.": "Nichts deployt: Der Build des einzigen gewählten Service ist fehlgeschlagen.",
+  "Dry run finished. Nothing was deployed.": "Dry Run beendet. Es wurde nichts deployt.",
+  "Options changed. Run it again to see the result.": "Optionen geändert. Starten Sie die Pipeline erneut, um das Ergebnis zu sehen.",
+} };
+const language = document.documentElement.lang, t = text => TEXT[language]?.[text] ?? text;
 
 // The orchestrator's rules, taken from vars/masterDeploy.groovy: same stages, same conditions. Times are for show.
 const sim = document.getElementById("sim");
@@ -56,7 +65,11 @@ if (sim) {
       add("off", "not built yet", "On-prem tag check isn't implemented yet");
       add("off", "not built yet", "On-prem health check isn't implemented yet");
     }
-    if (turkish) {
+    if (language === "de") {
+      const done = good.length === 3 ? "Alle 3 Services wurden" : good.length === 2 ? `${good.join(" und ")} wurden` : `${good[0]} wurde`;
+      return { steps, text: `${done} auf ${env} deployt.${broken ? " Der fehlgeschlagene Worker wurde ausgelassen." : ""}` };
+    }
+    if (language === "tr") {
       const done = good.length === 3 ? "3 servisin tamamı" : good.join(" ve ");
       return { steps, text: `${done} ${env} ortamına deploy edildi.${broken ? " Build'i başarısız olan worker dışarıda bırakıldı." : ""}` };
     }
@@ -113,10 +126,18 @@ if (deck) {
   }));
 }
 
-const bar = document.querySelector(".top"), links = [...bar.querySelectorAll("nav a:not(.lang)")], other = bar.querySelector(".lang");
+const bar = document.querySelector(".top"), links = [...bar.querySelectorAll("nav a")], lang = document.getElementById("lang");
 const solid = () => bar.classList.toggle("solid", scrollY > (document.body.classList.contains("home") ? innerHeight * .7 : 40));
 addEventListener("scroll", solid, { passive: true });
 solid();
+const close = () => { lang.open = false; };
+addEventListener("click", e => { if (!lang.contains(e.target)) close(); });
+lang.addEventListener("focusout", e => { if (e.relatedTarget && !lang.contains(e.relatedTarget)) close(); });
+lang.addEventListener("keydown", e => { if (e.key === "Escape" && lang.open) { close(); lang.querySelector("summary").focus(); } });
+lang.querySelector("ul").addEventListener("click", e => {  // stay in the same section
+  const a = e.target.closest("a");
+  if (a) a.hash = bar.querySelector("nav [aria-current]")?.hash ?? "";
+});
 if (document.body.classList.contains("home")) {
   const marks = links.map(a => [a, document.querySelector(a.hash)]);
   const mark = () => {
@@ -124,8 +145,6 @@ if (document.body.classList.contains("home")) {
     for (const [a, el] of marks) if (el.getBoundingClientRect().top < innerHeight * .4) here = a;
     for (const a of links) a === here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
   };
-  // Switching language keeps the reader in the same section.
-  other.addEventListener("click", () => { other.hash = bar.querySelector("[aria-current]")?.hash ?? ""; });
   let queued = false;
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
   mark();

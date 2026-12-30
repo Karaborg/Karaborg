@@ -1,0 +1,41 @@
+title: EdgeDeck, Furkan Cırıt
+description: Ein Open-Source-Bedienfeld für den Linux-Desktop, mit 23 Plugins, die in einer Sandbox laufen.
+---
+<article>
+<header class="wrap case">
+  <h1>EdgeDeck</h1>
+  <p class="intro">Ein Open-Source-Bedienfeld für Linux. Es macht aus einem Touchscreen oder freien Monitor einen Platz für Systemwerte, Medien, Server und Schnelltasten.</p>
+  <p class="links"><a class="button" href="https://edgedeck.karaborg.com/de/">edgedeck.karaborg.com besuchen</a> <a href="https://edgedeck.karaborg.com/demo/">Live-Demo öffnen</a> <a href="https://github.com/Karaborg/edgedeck">Code ansehen</a></p>
+</header>
+<figure class="wrap">
+  <a class="screen" href="/img/edgedeck-panel.webp"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-panel-1600.webp"><img src="/img/edgedeck-panel.webp" width="2560" height="720" alt="EdgeDeck-Hauptansicht: Uhr, Wetter, CPU, GPU, Arbeitsspeicher, Medien und Schnellaktionen"></picture></a>
+  <figcaption>Die Hauptansicht auf einem breiten Bildschirm, mit Beispieldaten.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Technik</dt><dd>Python, GTK 4, WebKitGTK, Flatpak</dd></div>
+  <div><dt>Plugins</dt><dd>23 enthalten, mit Anleitung für eigene</dd></div>
+  <div><dt>Installation</dt><dd>Flatpak, kostenloser Download</dd></div>
+  <div><dt>Lizenz</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Wofür es gedacht ist</h2>
+<p>Entstanden ist es für den Corsair Xeneon Edge, einen langen, flachen Touchscreen, es läuft aber auf jedem Zweitmonitor. Das Layout passt sich der Form des Bildschirms an.</p>
+<h2>Eine eigene Website</h2>
+<p><a href="https://edgedeck.karaborg.com/de/">edgedeck.karaborg.com</a> zeigt das echte Panel mit Beispieldaten im Browser. So können Sie alle 23 Plugins ausprobieren, bevor Sie etwas installieren. Download und Installationsanleitung finden Sie dort ebenfalls, in fünf Sprachen.</p>
+<h2>So ist es aufgebaut</h2>
+<p>Eine Flatpak-App zeichnet das Panel. Ein kleiner Python-Service, der nur die Standardbibliothek nutzt, liest Sensoren aus und führt Aktionen auf dem Host aus.</p>
+<ul>
+<li><strong>Der Service ist nur auf dem eigenen Rechner erreichbar,</strong> und jede Aktion braucht ein Token, das bei jedem Start neu erzeugt wird.</li>
+<li><strong>Plugins laufen in Frames mit Sandbox</strong> und erreichen nur ihr eigenes Backend.</li>
+<li><strong>Updates werden geprüft,</strong> und zwar anhand einer SHA-256-Prüfsumme. Ein Release ohne Prüfsumme wird nicht installiert.</li>
+<li><strong>GitHub Actions testet den Service</strong> mit den Python-Versionen von fünf Linux-Distributionen.</li>
+</ul>
+<h2>Das AWS-Plugin</h2>
+<p>Es zeichnet eine Live-Karte einer Region: Netze, Subnets, Instanzen, Load Balancer und wer laut Security Groups wen erreichen kann. Standardmäßig arbeitet es read-only. Seine AWS-Anfragen signiert es selbst, die AWS CLI ist daher nicht nötig.</p>
+<h2>Offen mit KI gebaut</h2>
+<p>Den Großteil von Code, Tests und Dokumentation hat Claude Code geschrieben. Ich entscheide, was hineinkommt, teste es auf echter Hardware und reviewe es.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Weitere Projekte"><a href="/de/projects/homelab-network-stack/">Weiter: Homelab Network Stack</a> <a href="/de/#projects">Alle Projekte</a></nav>

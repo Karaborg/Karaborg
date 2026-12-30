@@ -1,0 +1,45 @@
+title: Terraform ArgoCD Provisioning, Furkan Cırıt
+description: ArgoCD-Applications, in Terraform definiert und über eine abgesicherte Jenkins-Pipeline angewendet.
+---
+<article>
+<header class="wrap case">
+  <h1>Terraform ArgoCD Provisioning</h1>
+  <p class="intro">ArgoCD-Applications, in Terraform definiert und über einen Jenkins-Job mit Plan, Apply und abgesichertem Destroy erstellt.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/terraform-argocd-provisioning">Code ansehen</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/terraform-argocd.webp"><img src="/img/terraform-argocd.webp" srcset="/img/terraform-argocd-840.webp 840w, /img/terraform-argocd.webp 1672w" sizes="92vw" width="1672" height="941" alt="Konzeptdiagramm: GitHub, Jenkins, Terraform, ArgoCD und Kubernetes-Cluster"></a>
+  <figcaption>Das GitOps-Gesamtbild. Dieses Repository setzt davon den Teil mit den ArgoCD-Applications um.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Technik</dt><dd>Terraform, Jenkins, ArgoCD, Helm</dd></div>
+  <div><dt>Umgebungen</dt><dd>Development, Staging, Production</dd></div>
+  <div><dt>Lizenz</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Das Problem</h2>
+<p>Von Hand in der ArgoCD-Oberfläche angelegte Applications lassen sich schwer reviewen, wiederholen oder zwischen Umgebungen vergleichen. Als Code ist alles drei einfach.</p>
+<h2>Eine Resource, beliebig viele Applications</h2>
+<p>Jenkins macht aus den gewählten Services eine Map, und Terraform iteriert darüber:</p>
+<pre><code>resource "argocd_application" "applications" {
+  for_each = var.applications
+
+  metadata {
+    name = each.key
+  }
+  ...
+}</code></pre>
+<h2>Eingebaute Schutzmaßnahmen</h2>
+<ul>
+<li><strong>Apply führt den gespeicherten Plan</strong> aus demselben Build aus, keinen neuen.</li>
+<li><strong>Destroy ist ein eigener Weg.</strong> Ohne gesonderte Bestätigung bricht der Job ab, bevor Terraform startet.</li>
+<li><strong>Der State liegt je Projekt getrennt</strong> und außerhalb des Jenkins Workspace. Ein Aufräumen des Workspace kann ihn also nicht löschen.</li>
+<li><strong>Credentials kommen erst zur Laufzeit</strong> aus Jenkins. Pläne und erzeugte Eingabedateien werden nach jedem Build entfernt.</li>
+</ul>
+<h2>Was noch fehlt</h2>
+<p>Der State liegt auf lokalem persistentem Storage, ohne Remote Backend und ohne Locking. Ein hochverfügbares Jenkins bräuchte ein gemeinsames Backend. Das und CI-Prüfungen für Pull Requests stehen auf der Roadmap.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Weitere Projekte"><a href="/de/projects/observability-infrastructure-automation/">Weiter: Observability Infrastructure Automation</a> <a href="/de/#projects">Alle Projekte</a></nav>

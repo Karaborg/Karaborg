@@ -1,0 +1,39 @@
+title: Homelab Network Stack, Furkan Cırıt
+description: Pi-hole, Unbound und WireGuard auf einem kleinen Rechner, eingerichtet mit einem Skript.
+---
+<article>
+<header class="wrap case">
+  <h1>Homelab Network Stack</h1>
+  <p class="intro">Privates DNS, Werbeblocker und ein VPN nach Hause, auf einem kleinen Rechner und mit einem Skript eingerichtet.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/homelab-network-stack">Code ansehen</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/homelab.webp"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="92vw" width="1672" height="941" alt="Überblick: Docker Compose, Pi-hole, Unbound und WireGuard und wie Geräte darauf zugreifen"></a>
+  <figcaption>Geräte zu Hause und im VPN nutzen dasselbe gefilterte DNS.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Technik</dt><dd>Docker Compose, Bash, Pi-hole, Unbound, WireGuard</dd></div>
+  <div><dt>Läuft auf</dt><dd>Raspberry Pi 5, ARM64 und x86_64</dd></div>
+  <div><dt>Services</dt><dd>3 Container</dd></div>
+</dl>
+<div class="prose">
+<h2>Das Problem</h2>
+<p>Einzeln installiert, muss jedes dieser Tools für sich eingerichtet werden. Hier schreibt ein einziges Skript die Konfiguration, startet alle drei und lädt die Blocklisten.</p>
+<pre><code>git clone https://github.com/Karaborg/homelab-network-stack.git
+cd homelab-network-stack
+./scripts/install.sh</code></pre>
+<h2>Wichtige Details</h2>
+<ul>
+<li><strong>DNS startet in der richtigen Reihenfolge.</strong> Pi-hole wartet, bis Unbound den Health Check besteht.</li>
+<li><strong>Unbound bleibt innerhalb von Docker.</strong> Keiner seiner Ports ist nach außen offen.</li>
+<li><strong>Secrets entstehen auf dem Gerät</strong> und landen nicht in Git.</li>
+<li><strong>Für ein neues Handy muss das VPN nicht neu starten.</strong> Peers kommen im laufenden Betrieb dazu, mit QR-Code zum Scannen, falls qrencode installiert ist.</li>
+<li><strong>Ein Update legt zuerst ein Backup an,</strong> danach folgen Pull, Neustart und Health Check.</li>
+</ul>
+<h2>Neben einem vorhandenen Pi-hole testen</h2>
+<p>Die Ports sind änderbar. So können Sie den Stack testen, ohne Ihre bestehende Installation anzufassen.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Weitere Projekte"><a href="/de/projects/jenkins-deployment-orchestrator/">Weiter: Jenkins Deployment Orchestrator</a> <a href="/de/#projects">Alle Projekte</a></nav>
