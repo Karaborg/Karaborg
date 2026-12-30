@@ -95,3 +95,19 @@ if (deck) {
     if (b.getAttribute("aria-pressed") === "true") { source.srcset = `${file}-1600.webp`; img.src = `${file}.webp`; img.alt = b.dataset.alt; }
   }));
 }
+
+const bar = document.querySelector(".top"), links = [...bar.querySelectorAll("nav a")];
+const solid = () => bar.classList.toggle("solid", scrollY > (document.body.classList.contains("home") ? innerHeight * .7 : 40));
+addEventListener("scroll", solid, { passive: true });
+solid();
+if (document.body.classList.contains("home")) {
+  const marks = links.map(a => [a, document.querySelector(a.hash)]);
+  const mark = () => {
+    let here = null;
+    for (const [a, el] of marks) if (el.getBoundingClientRect().top < innerHeight * .4) here = a;
+    for (const a of links) a === here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  };
+  let queued = false;
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
+  mark();
+}

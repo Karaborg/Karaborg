@@ -15,7 +15,18 @@ kind: home
   </div>
 </section>
 
-<section class="wrap run" id="projects">
+<section class="wrap index" id="projects">
+  <h2>Five projects, with the code</h2>
+  <ul>
+    <li><a href="/projects/jenkins-deployment-orchestrator/"><strong>Jenkins deployment orchestrator</strong><span>One job that builds and deploys many services</span><span class="with">Jenkins, Groovy, Helm, ArgoCD</span></a></li>
+    <li><a href="/projects/terraform-argocd-provisioning/"><strong>ArgoCD provisioning</strong><span>ArgoCD applications created as code</span><span class="with">Terraform, Jenkins, ArgoCD</span></a></li>
+    <li><a href="/projects/observability-infrastructure-automation/"><strong>Observability automation</strong><span>A log agent with hard limits on every host</span><span class="with">Ansible, Grafana Alloy, Loki</span></a></li>
+    <li><a href="/projects/homelab-network-stack/"><strong>Homelab network stack</strong><span>Private DNS and VPN from one script</span><span class="with">Docker, Pi-hole, Unbound, WireGuard</span></a></li>
+    <li><a href="/projects/edgedeck/"><strong>EdgeDeck</strong><span>A control panel for Linux desktops</span><span class="with">Python, GTK 4, Flatpak</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap run" id="pipeline">
   <div class="lead">
     <h2>Try the pipeline I designed</h2>
     <div>
@@ -60,61 +71,67 @@ kind: home
   </div>
 </section>
 
-<section class="wrap work stacked">
-  <div class="lead">
-    <h2>A log agent on a strict budget</h2>
-    <div>
-      <p>Ansible installs Grafana Alloy on Linux hosts and ships their logs to Loki. The agent gets hard limits, so it can't starve the application it watches.</p>
-      <p><a href="/projects/observability-infrastructure-automation/">Read about the log pipeline</a></p>
-    </div>
-  </div>
-  <dl class="limits">
-    <div><dt>Memory</dt><dd>256 MB</dd></div>
-    <div><dt>CPU</dt><dd>20%</dd></div>
-    <div><dt>Tasks</dt><dd>128</dd></div>
-    <div><dt>One log line</dt><dd>256 KiB</dd></div>
-  </dl>
-  <a class="shot" href="/projects/observability-infrastructure-automation/"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="92vw" width="1536" height="1024" loading="lazy" alt="Reference architecture: applications send telemetry to Grafana Alloy, which feeds Prometheus, Loki and Tempo, shown in Grafana"></a>
-</section>
-
-<section class="deck">
-  <div class="wrap lead">
-    <h2>EdgeDeck, a control panel for Linux desktops</h2>
-    <div>
-      <p>My open source side project. It turns a spare screen into a panel for system stats, servers and AWS, with 23 plugins. I steer, test and review it; most of the code is written with Claude Code.</p>
-      <p class="links"><a href="https://edgedeck.karaborg.com/demo/">Open the live demo</a> <a href="/projects/edgedeck/">How it's built</a></p>
-    </div>
-  </div>
-  <div class="panel" id="deck">
-    <picture class="screen"><source media="(max-width: 700px)" srcset="/img/edgedeck-aws-1600.webp"><img src="/img/edgedeck-aws.webp" width="2560" height="720" loading="lazy" alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances"></picture>
-    <div class="wrap picks" role="group" aria-label="Choose what the panel shows">
-      <button type="button" aria-pressed="true" data-img="aws" data-alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances">AWS network</button>
-      <button type="button" aria-pressed="false" data-img="servers" data-alt="EdgeDeck showing CPU, memory and disk of three sample servers">Servers</button>
-      <button type="button" aria-pressed="false" data-img="pihole" data-alt="EdgeDeck showing Pi-hole queries and blocked domains, sample data">Pi-hole</button>
-      <button type="button" aria-pressed="false" data-img="claude" data-alt="EdgeDeck showing Claude Code sessions, sample data">Claude Code</button>
-      <button type="button" aria-pressed="false" data-img="panel" data-alt="EdgeDeck main view: clock, weather, CPU, GPU, memory and media">Main view</button>
-      <span>Screenshots with sample data</span>
-    </div>
-  </div>
-</section>
-
 <section class="wrap work big-right">
+  <div>
+    <h2>A log agent on a strict budget</h2>
+    <p>Ansible installs Grafana Alloy on Linux hosts and ships their logs to Loki. The agent gets hard limits, so it can't starve the application it watches.</p>
+    <figure class="proof">
+      <pre tabindex="0" aria-label="Default limits in the Ansible role"><span>alloy_memory_limit:</span> "256M"
+<span>alloy_cpu_quota:</span> "20%"
+<span>alloy_tasks_max:</span> 128
+<span>alloy_max_log_line_size:</span> "256KiB"</pre>
+      <figcaption>The defaults in the Ansible role. systemd enforces the first three, Alloy cuts longer log lines.</figcaption>
+    </figure>
+    <p><a href="/projects/observability-infrastructure-automation/">Read about the log pipeline</a></p>
+  </div>
+  <a class="shot" href="/projects/observability-infrastructure-automation/"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="(max-width: 900px) 92vw, 58vw" width="1536" height="1024" loading="lazy" alt="Reference architecture: applications send telemetry to Grafana Alloy, which feeds Prometheus, Loki and Tempo, shown in Grafana"></a>
+</section>
+
+<section class="wrap work big-left">
+  <a class="shot" href="/projects/homelab-network-stack/"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Overview of the homelab stack: Docker Compose, Pi-hole, Unbound and WireGuard"></a>
   <div>
     <h2>A private home network from one script</h2>
     <p>Pi-hole filters DNS, Unbound resolves it without a third-party resolver, and WireGuard lets you in from outside. It runs on a Raspberry Pi 5 or an x86 machine.</p>
     <p>The installer creates the keys and passwords on the machine itself. The VPN starts with zero clients.</p>
     <p><a href="/projects/homelab-network-stack/">Read about the homelab</a></p>
   </div>
-  <a class="shot" href="/projects/homelab-network-stack/"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Overview of the homelab stack: Docker Compose, Pi-hole, Unbound and WireGuard"></a>
 </section>
 
-<div class="dawn" aria-hidden="true"></div>
+<section class="deck">
+  <div class="wrap lead">
+    <h2>EdgeDeck, a control panel for Linux desktops</h2>
+    <div>
+      <p>My most complete product. It turns a spare screen into a panel for system stats, servers and AWS, with 23 plugins. It's free, open source and installs with Flatpak.</p>
+      <p>I steer, test and review it; most of the code is written with Claude Code.</p>
+      <p class="links"><a class="button" href="https://edgedeck.karaborg.com/">Visit edgedeck.karaborg.com</a> <a href="/projects/edgedeck/">How it's built</a></p>
+    </div>
+  </div>
+  <div class="wrap panel" id="deck">
+    <a class="screen" href="https://edgedeck.karaborg.com/demo/" aria-label="Open the live EdgeDeck demo"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-aws-1600.webp"><img src="/img/edgedeck-aws.webp" width="2560" height="720" loading="lazy" alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances"></picture></a>
+    <div class="picks" role="group" aria-label="Choose what the panel shows">
+      <button type="button" aria-pressed="true" data-img="aws" data-alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances">AWS network</button>
+      <button type="button" aria-pressed="false" data-img="servers" data-alt="EdgeDeck showing CPU, memory and disk of three sample servers">Servers</button>
+      <button type="button" aria-pressed="false" data-img="pihole" data-alt="EdgeDeck showing Pi-hole queries and blocked domains, sample data">Pi-hole</button>
+      <button type="button" aria-pressed="false" data-img="claude" data-alt="EdgeDeck showing Claude Code sessions, sample data">Claude Code</button>
+      <button type="button" aria-pressed="false" data-img="panel" data-alt="EdgeDeck main view: clock, weather, CPU, GPU, memory and media">Main view</button>
+      <span>Sample data. <a href="https://edgedeck.karaborg.com/demo/">Try the live demo</a></span>
+    </div>
+  </div>
+</section>
+
+<img class="dawn" src="/img/dawn.svg" width="1600" height="640" loading="lazy" alt="">
 
 <div class="day">
 <section class="wrap jobs" id="experience">
   <h2>Where I've worked</h2>
+  <ul class="years">
+    <li class="m36"><a href="#i2i"><strong>i2i Systems</strong>2020</a></li>
+    <li class="m18"><a href="#turkcell"><strong>Turkcell</strong>2023</a></li>
+    <li class="m9"><a href="#thy"><strong>Turkish Airlines</strong>2024</a></li>
+    <li class="m21"><a href="#etiya"><strong>Etiya</strong>2025</a></li>
+  </ul>
   <ol>
-    <li>
+    <li id="etiya">
       <div><h3>Etiya</h3><p>Senior DevOps Specialist</p><p class="when">Mar 2025 – Dec 2026</p></div>
       <ul>
         <li>Designed the central Jenkins pipeline for parallel builds and deployments, on AWS-hosted Kubernetes and on-premises.</li>
@@ -124,21 +141,21 @@ kind: home
         <li>Led incident investigations across application, network, authentication and storage.</li>
       </ul>
     </li>
-    <li>
+    <li id="thy">
       <div><h3>Turkish Airlines, Turkish Technology</h3><p>Senior Site Reliability Engineer</p><p class="when">Jul 2024 – Mar 2025</p></div>
       <ul>
         <li>Managed Apache Kafka for high-throughput production data, including consumer lag monitoring.</li>
         <li>Supported critical systems through incidents and root cause analysis with Prometheus, Grafana and Dynatrace.</li>
       </ul>
     </li>
-    <li>
+    <li id="turkcell">
       <div><h3>Turkcell, Paycell</h3><p>Senior System Engineer</p><p class="when">Jan 2023 – Jun 2024</p></div>
       <ul>
         <li>Replaced commercial monitoring features with InfluxDB and Python, which reduced tooling costs.</li>
         <li>Automated operational work with Jenkins and internal tools.</li>
       </ul>
     </li>
-    <li>
+    <li id="i2i">
       <div><h3>i2i Systems</h3><p>QA Specialist / DevOps Engineer</p><p class="when">Jan 2020 – Jan 2023</p></div>
       <ul>
         <li>Built CI/CD pipelines and Bash automation for Kafka and production operations.</li>
@@ -152,12 +169,49 @@ kind: home
 <section class="wrap tools" id="tools">
   <h2>What I work with</h2>
   <dl>
-    <div><dt>Platform</dt><dd>Kubernetes, OpenShift, Docker, Helm, AWS, Linux, Nginx, TLS/PKI</dd></div>
-    <div><dt>Delivery</dt><dd>Jenkins shared libraries, Groovy, ArgoCD, Git</dd></div>
-    <div><dt>Automation</dt><dd>Terraform, Ansible, Bash, Python</dd></div>
-    <div><dt>Observability</dt><dd>Prometheus, Grafana, Loki, Tempo, Pyroscope, Alloy, OpenTelemetry, OpenSearch, Elasticsearch, Dynatrace</dd></div>
-    <div><dt>Images and access</dt><dd>Harbor, AWS ECR, multi-arch builds, Wiz, Keycloak, OAuth2/OIDC</dd></div>
-    <div><dt>Data and messaging</dt><dd>Apache Kafka, Apache Flink, ActiveMQ Artemis, Redis, PostgreSQL</dd></div>
+    <div><dt>Platform</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#kubernetes"/></svg><span>Kubernetes</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#redhatopenshift"/></svg><span>OpenShift</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#docker"/></svg><span>Docker</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#helm"/></svg><span>Helm</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#aws"/></svg><span>AWS</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#linux"/></svg><span>Linux</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#nginx"/></svg><span>Nginx</span></li>
+      <li class="plain">TLS and PKI</li>
+    </ul></dd></div>
+    <div><dt>Delivery</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#jenkins"/></svg><span>Jenkins</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#apachegroovy"/></svg><span>Groovy</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#argo"/></svg><span>ArgoCD</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#git"/></svg><span>Git</span></li>
+    </ul></dd></div>
+    <div><dt>Automation</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#terraform"/></svg><span>Terraform</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#ansible"/></svg><span>Ansible</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#gnubash"/></svg><span>Bash</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#python"/></svg><span>Python</span></li>
+    </ul></dd></div>
+    <div><dt>Observability</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#prometheus"/></svg><span>Prometheus</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#grafana"/></svg><span>Grafana<small>Loki, Tempo, Pyroscope, Alloy</small></span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#opentelemetry"/></svg><span>OpenTelemetry</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#opensearch"/></svg><span>OpenSearch</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#elasticsearch"/></svg><span>Elasticsearch</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#dynatrace"/></svg><span>Dynatrace</span></li>
+    </ul></dd></div>
+    <div><dt>Images and access</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#harbor"/></svg><span>Harbor</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#aws"/></svg><span>AWS ECR</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#keycloak"/></svg><span>Keycloak<small>OAuth2, OIDC</small></span></li>
+      <li class="plain">Wiz, AMD64 and ARM64 builds</li>
+    </ul></dd></div>
+    <div><dt>Data and messaging</dt><dd><ul>
+      <li><svg aria-hidden="true"><use href="/tools.svg#apachekafka"/></svg><span>Apache Kafka</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#apacheflink"/></svg><span>Apache Flink</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#redis"/></svg><span>Redis</span></li>
+      <li><svg aria-hidden="true"><use href="/tools.svg#postgresql"/></svg><span>PostgreSQL</span></li>
+      <li class="plain">ActiveMQ Artemis</li>
+    </ul></dd></div>
   </dl>
 </section>
 

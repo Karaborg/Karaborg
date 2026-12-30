@@ -5,21 +5,24 @@ description: An open source control panel for Linux desktops, with 23 plugins an
 <header class="wrap case">
   <h1>EdgeDeck</h1>
   <p class="intro">An open source control panel for Linux. It turns a touch screen or spare monitor into a place for stats, media, servers and buttons.</p>
-  <p class="links"><a class="button" href="https://github.com/Karaborg/edgedeck">View the code</a> <a href="https://edgedeck.karaborg.com/demo/">Open the live demo</a></p>
+  <p class="links"><a class="button" href="https://edgedeck.karaborg.com/">Visit edgedeck.karaborg.com</a> <a href="https://edgedeck.karaborg.com/demo/">Open the live demo</a> <a href="https://github.com/Karaborg/edgedeck">View the code</a></p>
 </header>
 <figure class="wrap">
-  <a href="/img/edgedeck-panel.webp"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-panel-1600.webp"><img src="/img/edgedeck-panel.webp" width="2560" height="720" alt="EdgeDeck main view: clock, weather, CPU, GPU, memory, media and quick actions"></picture></a>
+  <a class="screen" href="/img/edgedeck-panel.webp"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-panel-1600.webp"><img src="/img/edgedeck-panel.webp" width="2560" height="720" alt="EdgeDeck main view: clock, weather, CPU, GPU, memory, media and quick actions"></picture></a>
   <figcaption>The main view on a wide screen, with sample data.</figcaption>
 </figure>
 <div class="wrap story">
 <dl class="facts">
   <div><dt>Built with</dt><dd>Python, GTK 4, WebKitGTK, Flatpak</dd></div>
   <div><dt>Plugins</dt><dd>23 built in, with a guide for writing more</dd></div>
+  <div><dt>Install</dt><dd>Flatpak, free download</dd></div>
   <div><dt>Licence</dt><dd>MIT</dd></div>
 </dl>
 <div class="prose">
 <h2>What it is for</h2>
 <p>It was made for the Corsair Xeneon Edge, a long, low touch screen, and it works on any second monitor. The layout follows the shape of the screen.</p>
+<h2>Its own site</h2>
+<p><a href="https://edgedeck.karaborg.com/">edgedeck.karaborg.com</a> runs the real panel in the browser with sample data, so you can try all 23 plugins before installing anything. The download and the install steps are there too, in English and Turkish.</p>
 <h2>How it's put together</h2>
 <p>A Flatpak app draws the panel. A small Python service, using only the standard library, reads sensors and runs actions on the host.</p>
 <ul>
