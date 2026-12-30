@@ -1,103 +1,50 @@
-<div align="center">
+<a href="https://karaborg.com/"><picture><source media="(max-width: 600px)" srcset="assets/profile/banner-phone.webp"><img src="assets/profile/banner.webp" width="100%" alt="Furkan Cırıt, Senior Platform / DevOps Engineer, Istanbul. I build delivery pipelines and run the systems they deploy to."></picture></a>
 
-<img src="assets/Istanbul%20Twilight%20DevOps%20Portfolio%20Banner.png" alt="Furkan Cırıt — Senior Platform / DevOps Engineer" width="100%">
+<a href="https://karaborg.com/"><img src="assets/profile/button-site.webp" height="42" alt="Visit karaborg.com"></a>&nbsp; <a href="https://www.linkedin.com/in/furkancirit/"><img src="assets/profile/button-linkedin.webp" height="42" alt="LinkedIn"></a>
 
-**Building reliable infrastructure, automated delivery pipelines, and observable systems.**
+Six years in production, across telecom, payments and aviation: Etiya, Turkish Airlines, Turkcell and i2i Systems. [karaborg.com](https://karaborg.com/) has the full story, and [a pipeline you can run in your browser](https://karaborg.com/#pipeline).
 
-[![GitHub](https://img.shields.io/badge/GitHub-Karaborg-181717?style=for-the-badge&logo=github)](https://github.com/Karaborg)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-furkancirit-0A66C2?style=for-the-badge&logo=LinkedIn&logoColor=white)](https://www.linkedin.com/in/furkancirit/)
+## EdgeDeck, a control panel for Linux desktops
 
-</div>
+<a href="https://edgedeck.karaborg.com/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/edgedeck-still.webp"><img src="assets/profile/edgedeck.webp" width="100%" alt="EdgeDeck on a wide touch screen: the main view, then the AWS, Servers, Pi-hole and Claude Code plugins, all with sample data"></picture></a>
 
----
+My most complete product. It turns a spare screen into a panel for system stats, music, servers and AWS, with 23 plugins. It's free, open source and installs with Flatpak. I steer, test and review it; most of the code is written with Claude Code.
 
-### `$ whoami`
+<a href="https://edgedeck.karaborg.com/demo/"><img src="assets/profile/button-demo.webp" height="42" alt="Try the live demo"></a>&nbsp; <a href="https://edgedeck.karaborg.com/"><img src="assets/profile/button-edgedeck.webp" height="42" alt="edgedeck.karaborg.com"></a>
 
-I'm a DevOps engineer working across **CI/CD, GitOps, Linux infrastructure, Kubernetes/OpenShift, and observability**. I enjoy turning repetitive operational work into reliable, repeatable automation and solving production problems across application and infrastructure layers.
-
-## ⚡ Core Engineering Stack
-
-### CI/CD & GitOps
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
-![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
-### Infrastructure & Containers
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![OpenShift](https://img.shields.io/badge/OpenShift-EE0000?style=flat-square&logo=redhatopenshift&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-
-### Observability
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![Loki](https://img.shields.io/badge/Loki-0E8A16?style=flat-square)
-![Tempo](https://img.shields.io/badge/Tempo-FF6B35?style=flat-square)
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?style=flat-square&logo=opentelemetry&logoColor=white)
-![Grafana Alloy](https://img.shields.io/badge/Grafana_Alloy-F46800?style=flat-square&logo=grafana&logoColor=white)
-
-### Platform & Middleware
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?style=flat-square&logo=keycloak&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![ActiveMQ Artemis](https://img.shields.io/badge/ActiveMQ_Artemis-D22128?style=flat-square)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-### Scripting & Configuration
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Groovy](https://img.shields.io/badge/Groovy-4298B8?style=flat-square&logo=apachegroovy&logoColor=white)
-![YAML](https://img.shields.io/badge/YAML-CB171E?style=flat-square&logo=yaml&logoColor=white)
-![HCL](https://img.shields.io/badge/HCL-844FBA?style=flat-square&logo=terraform&logoColor=white)
-
-
-<h2>🚀 Featured Projects</h2>
+## Platform projects
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/Karaborg/jenkins-deployment-orchestrator">
-        <img src="assets/jenkins-deployment-orchestrator.png" width="100%">
-      </a>
-      <h3>Jenkins Deployment Orchestrator</h3>
-      <p>A configuration-driven CI/CD workflow for reliably deploying multiple services across cloud and on-premises environments.</p>
-      <p>Jenkins • Helm • ArgoCD • Kubernetes</p>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Karaborg/jenkins-deployment-orchestrator"><img src="assets/profile/orchestrator.webp" width="100%" alt="Three services go into one Jenkins job, which deploys them to Kubernetes and on-premises"></a>
+      <h4><a href="https://github.com/Karaborg/jenkins-deployment-orchestrator">Jenkins deployment orchestrator</a></h4>
+      <p>One job that builds and deploys many services, in the cloud and on-premises.</p>
+      <p><sub>Jenkins, Groovy, Helm, ArgoCD</sub></p>
     </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/Karaborg/terraform-argocd-provisioning">
-        <img src="assets/terraform-argocd-provisioning.png" width="100%">
-      </a>
-      <h3>Terraform ArgoCD Provisioning</h3>
-      <p>Terraform-managed ArgoCD Application provisioning with Jenkins-driven PLAN, APPLY, and DESTROY workflows across multiple environments.</p>
-      <p>Terraform • Jenkins • ArgoCD • GitOps</p>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Karaborg/terraform-argocd-provisioning"><img src="assets/profile/argocd.webp" width="100%" alt="Terraform plans, applies that plan, and ArgoCD gets the applications. Destroy asks twice"></a>
+      <h4><a href="https://github.com/Karaborg/terraform-argocd-provisioning">ArgoCD provisioning</a></h4>
+      <p>ArgoCD applications created as code. Jenkins plans the change and applies that exact plan.</p>
+      <p><sub>Terraform, Jenkins, ArgoCD</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/Karaborg/observability-infrastructure-automation">
-        <img src="assets/observability-infrastructure-automation.png" width="100%">
-      </a>
-      <h3>Observability Infrastructure Automation</h3>
-      <p>Automated multi-environment Grafana Alloy deployments using Ansible, with systemd resource protection and centralized log shipping to Loki.</p>
-      <p>Ansible • Terraform • Grafana Alloy • Loki</p>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Karaborg/observability-infrastructure-automation"><img src="assets/profile/observability.webp" width="100%" alt="Default limits of the log agent: 256 MB of memory, 20% of a CPU, 128 tasks"></a>
+      <h4><a href="https://github.com/Karaborg/observability-infrastructure-automation">Observability automation</a></h4>
+      <p>Ships logs to Loki with an agent on a strict budget, so it can't starve the application it watches.</p>
+      <p><sub>Ansible, Terraform, Grafana Alloy, Loki</sub></p>
     </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/Karaborg/homelab-network-stack">
-        <img src="assets/homelab-network-stack.png" width="100%">
-      </a>
-      <h3>Homelab Network Stack</h3>
-      <p>A self-hosted network stack that delivers private DNS, ad blocking, and secure remote access through reproducible containers.</p>
-      <p>Docker Compose • Pi-hole • Unbound • WireGuard</p>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Karaborg/homelab-network-stack"><img src="assets/profile/homelab.webp" width="100%" alt="A phone reaches Pi-hole and Unbound at home through a VPN"></a>
+      <h4><a href="https://github.com/Karaborg/homelab-network-stack">Homelab network stack</a></h4>
+      <p>Private DNS, ad blocking and a VPN into your home, set up by one script.</p>
+      <p><sub>Docker Compose, Pi-hole, Unbound, WireGuard</sub></p>
     </td>
   </tr>
 </table>
 
-## 💻 Languages Across My Repositories
+## What I work with
 
-<div align="center">
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Karaborg&layout=donut&theme=github_dark&hide_border=true&langs_count=8&hide=html,css,smarty,mustache,scss,less,kotlin,xslt,pug)
-</div>
+<picture><source media="(max-width: 600px)" srcset="assets/profile/tools-phone.webp"><img src="assets/profile/tools.webp" width="100%" alt="Platform: Kubernetes, OpenShift, Docker, AWS, Linux, Nginx. Delivery: Jenkins, ArgoCD, Helm, Groovy, Git. Automation: Terraform, Ansible, Python, Bash. Observability: Prometheus, Grafana, Loki, Tempo, Alloy, OpenTelemetry, Elasticsearch. Data and access: Kafka, Flink, PostgreSQL, Redis, Keycloak."></picture>
