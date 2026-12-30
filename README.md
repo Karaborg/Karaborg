@@ -1,8 +1,4 @@
-<a href="https://karaborg.com/"><picture><source media="(max-width: 600px)" srcset="assets/profile/banner-phone.webp"><img src="assets/profile/banner.webp" width="100%" alt="Furkan Cırıt, Senior Platform / DevOps Engineer, Istanbul. I build delivery pipelines and run the systems they deploy to."></picture></a>
-
-<a href="https://karaborg.com/"><img src="assets/profile/button-site.webp" height="42" alt="Visit karaborg.com"></a>&nbsp; <a href="https://www.linkedin.com/in/furkancirit/"><img src="assets/profile/button-linkedin.webp" height="42" alt="LinkedIn"></a>
-
-Six years in production, across telecom, payments and aviation: Etiya, Turkish Airlines, Turkcell and i2i Systems. [karaborg.com](https://karaborg.com/) has the full story, and [a pipeline you can run in your browser](https://karaborg.com/#pipeline).
+<a href="https://karaborg.com/"><picture><source media="(max-width: 600px)" srcset="assets/profile/banner-phone.webp"><img src="assets/profile/banner.webp" width="100%" alt="Furkan Cırıt. Things I build in the open: a control panel for Linux, delivery pipelines and a home network."></picture></a>
 
 ## EdgeDeck, a control panel for Linux desktops
 
@@ -17,13 +13,13 @@ My most complete product. It turns a spare screen into a panel for system stats,
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Karaborg/jenkins-deployment-orchestrator"><img src="assets/profile/orchestrator.webp" width="100%" alt="Three services go into one Jenkins job, which deploys them to Kubernetes and on-premises"></a>
+      <a href="https://github.com/Karaborg/jenkins-deployment-orchestrator"><img src="assets/profile/orchestrator.webp" width="100%" alt="Jenkins deployment orchestrator: choose services, build them, publish images, update Helm values and let ArgoCD deploy to Kubernetes or on-premises"></a>
       <h4><a href="https://github.com/Karaborg/jenkins-deployment-orchestrator">Jenkins deployment orchestrator</a></h4>
       <p>One job that builds and deploys many services, in the cloud and on-premises.</p>
       <p><sub>Jenkins, Groovy, Helm, ArgoCD</sub></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/Karaborg/terraform-argocd-provisioning"><img src="assets/profile/argocd.webp" width="100%" alt="Terraform plans, applies that plan, and ArgoCD gets the applications. Destroy asks twice"></a>
+      <a href="https://github.com/Karaborg/terraform-argocd-provisioning"><img src="assets/profile/argocd.webp" width="100%" alt="GitOps provisioning: GitHub, then Jenkins, then Terraform, then ArgoCD, then the development, staging and production clusters"></a>
       <h4><a href="https://github.com/Karaborg/terraform-argocd-provisioning">ArgoCD provisioning</a></h4>
       <p>ArgoCD applications created as code. Jenkins plans the change and applies that exact plan.</p>
       <p><sub>Terraform, Jenkins, ArgoCD</sub></p>
@@ -31,13 +27,13 @@ My most complete product. It turns a spare screen into a panel for system stats,
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Karaborg/observability-infrastructure-automation"><img src="assets/profile/observability.webp" width="100%" alt="Default limits of the log agent: 256 MB of memory, 20% of a CPU, 128 tasks"></a>
+      <a href="https://github.com/Karaborg/observability-infrastructure-automation"><img src="assets/profile/observability.webp" width="100%" alt="Observability automation: Jenkins runs Ansible and Terraform, Grafana Alloy collects logs on Linux hosts, Loki stores them and Grafana shows them"></a>
       <h4><a href="https://github.com/Karaborg/observability-infrastructure-automation">Observability automation</a></h4>
       <p>Ships logs to Loki with an agent on a strict budget, so it can't starve the application it watches.</p>
       <p><sub>Ansible, Terraform, Grafana Alloy, Loki</sub></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/Karaborg/homelab-network-stack"><img src="assets/profile/homelab.webp" width="100%" alt="A phone reaches Pi-hole and Unbound at home through a VPN"></a>
+      <a href="https://github.com/Karaborg/homelab-network-stack"><img src="assets/profile/homelab.webp" width="100%" alt="Homelab network stack: Docker Compose runs Pi-hole, Unbound and WireGuard for devices at home and away"></a>
       <h4><a href="https://github.com/Karaborg/homelab-network-stack">Homelab network stack</a></h4>
       <p>Private DNS, ad blocking and a VPN into your home, set up by one script.</p>
       <p><sub>Docker Compose, Pi-hole, Unbound, WireGuard</sub></p>
@@ -45,6 +41,10 @@ My most complete product. It turns a spare screen into a panel for system stats,
   </tr>
 </table>
 
+## [karaborg.com](https://karaborg.com/)
+
+My own site has a [deployment pipeline you can run in your browser](https://karaborg.com/#pipeline), and its source is [in this repository](https://github.com/Karaborg/Karaborg/tree/main/site).
+
 ## What I work with
 
-<picture><source media="(max-width: 600px)" srcset="assets/profile/tools-phone.webp"><img src="assets/profile/tools.webp" width="100%" alt="Platform: Kubernetes, OpenShift, Docker, AWS, Linux, Nginx. Delivery: Jenkins, ArgoCD, Helm, Groovy, Git. Automation: Terraform, Ansible, Python, Bash. Observability: Prometheus, Grafana, Loki, Tempo, Alloy, OpenTelemetry, Elasticsearch. Data and access: Kafka, Flink, PostgreSQL, Redis, Keycloak."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/profile/tools-phone.webp"><img src="assets/profile/tools.webp" width="100%" alt="Platform: Kubernetes, OpenShift, Docker, AWS, Linux, Nginx. Delivery: Jenkins, ArgoCD, Helm, Harbor, Groovy, Git. Automation: Terraform, Ansible, Python, Bash. Observability: Prometheus, Grafana, Loki, Tempo, Alloy, OpenTelemetry, OpenSearch, Dynatrace. Data and access: Kafka, Flink, PostgreSQL, Redis, Elasticsearch, Keycloak."></picture>
