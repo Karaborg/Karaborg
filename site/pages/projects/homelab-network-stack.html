@@ -1,0 +1,39 @@
+title: Homelab Network Stack, Furkan Cırıt
+description: Pi-hole, Unbound and WireGuard on one small machine, set up by one script.
+---
+<article>
+<header class="wrap case">
+  <h1>Homelab Network Stack</h1>
+  <p class="intro">Private DNS, ad blocking and a VPN into your home, on one small machine and set up by one script.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/homelab-network-stack">View the code</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/homelab.webp"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="92vw" width="1672" height="941" alt="Overview: Docker Compose, Pi-hole, Unbound and WireGuard, and how devices reach them"></a>
+  <figcaption>Devices at home and on the VPN share the same filtered DNS.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Built with</dt><dd>Docker Compose, Bash, Pi-hole, Unbound, WireGuard</dd></div>
+  <div><dt>Runs on</dt><dd>Raspberry Pi 5, ARM64 and x86_64</dd></div>
+  <div><dt>Services</dt><dd>3 containers</dd></div>
+</dl>
+<div class="prose">
+<h2>The problem</h2>
+<p>Installed one by one, these tools each need their own setup. Here a single script writes the configuration, starts all three and loads the block lists.</p>
+<pre><code>git clone https://github.com/Karaborg/homelab-network-stack.git
+cd homelab-network-stack
+./scripts/install.sh</code></pre>
+<h2>Details that matter</h2>
+<ul>
+<li><strong>DNS starts in order.</strong> Pi-hole waits until Unbound passes its health check.</li>
+<li><strong>Unbound stays inside Docker.</strong> None of its ports are published.</li>
+<li><strong>Secrets are made on the machine</strong> and stay out of Git.</li>
+<li><strong>Adding a phone doesn't restart the VPN.</strong> Peers are added live, with a QR code to scan if qrencode is installed.</li>
+<li><strong>Updating takes a backup first,</strong> then pulls, restarts and checks health.</li>
+</ul>
+<h2>Try it beside an existing Pi-hole</h2>
+<p>The ports can be changed, so you can test it without touching the setup you already depend on.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="More projects"><a href="/projects/jenkins-deployment-orchestrator/">Next: Jenkins Deployment Orchestrator</a> <a href="/#projects">All projects</a></nav>

@@ -1,0 +1,45 @@
+title: Terraform ArgoCD Provisioning, Furkan Cırıt
+description: ArgoCD applications defined in Terraform and applied through a guarded Jenkins pipeline.
+---
+<article>
+<header class="wrap case">
+  <h1>Terraform ArgoCD Provisioning</h1>
+  <p class="intro">ArgoCD applications defined in Terraform, and created through a Jenkins job with plan, apply and a guarded destroy.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/terraform-argocd-provisioning">View the code</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/terraform-argocd.webp"><img src="/img/terraform-argocd.webp" srcset="/img/terraform-argocd-840.webp 840w, /img/terraform-argocd.webp 1672w" sizes="92vw" width="1672" height="941" alt="Concept diagram: GitHub, Jenkins, Terraform, ArgoCD and Kubernetes clusters"></a>
+  <figcaption>The wider GitOps picture. This repository implements the ArgoCD Application part of it.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Built with</dt><dd>Terraform, Jenkins, ArgoCD, Helm</dd></div>
+  <div><dt>Environments</dt><dd>Development, staging, production</dd></div>
+  <div><dt>Licence</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>The problem</h2>
+<p>Applications created by hand in the ArgoCD screens are hard to review, repeat or compare between environments. As code, all three are easy.</p>
+<h2>One resource, any number of applications</h2>
+<p>Jenkins turns the selected services into a map, and Terraform loops over it:</p>
+<pre><code>resource "argocd_application" "applications" {
+  for_each = var.applications
+
+  metadata {
+    name = each.key
+  }
+  ...
+}</code></pre>
+<h2>Guards I put in</h2>
+<ul>
+<li><strong>Apply runs the saved plan</strong> from the same build, not a new one.</li>
+<li><strong>Destroy is its own path.</strong> It needs a separate confirmation, or the job fails before Terraform starts.</li>
+<li><strong>State is kept per project,</strong> outside the Jenkins workspace, so a workspace cleanup can't delete it.</li>
+<li><strong>Credentials arrive at run time</strong> from Jenkins. Plans and generated inputs are removed after every build.</li>
+</ul>
+<h2>What isn't there yet</h2>
+<p>State lives on local persistent storage, with no remote backend or locking. A highly available Jenkins would need a shared backend. That and CI checks for pull requests are on the roadmap.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="More projects"><a href="/projects/observability-infrastructure-automation/">Next: Observability Infrastructure Automation</a> <a href="/#projects">All projects</a></nav>

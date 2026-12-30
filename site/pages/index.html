@@ -1,0 +1,181 @@
+title: Furkan Cırıt, Senior Platform / DevOps Engineer
+description: Senior Platform / DevOps Engineer in Istanbul. Kubernetes, GitOps, CI/CD and observability, with the code to look at.
+kind: home
+---
+<section class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/img/bosphorus-phone.webp">
+    <img src="/img/bosphorus.webp" width="2056" height="765" alt="The Bosphorus Bridge in Istanbul just after sunset" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <h1>Furkan Cırıt</h1>
+    <p class="role">Senior Platform / DevOps Engineer, Istanbul</p>
+    <p>I build delivery pipelines and run the systems they deploy to. Six years in production, across telecom, payments and aviation.</p>
+    <p class="actions"><a class="button" href="#projects">See the projects</a> <a href="#contact">Get in touch</a></p>
+  </div>
+</section>
+
+<section class="wrap run" id="projects">
+  <div class="lead">
+    <h2>Try the pipeline I designed</h2>
+    <div>
+      <p>At Etiya I designed a Jenkins library that builds and deploys many services from one job. I published a sanitized version of it. Below is its decision logic, running in your browser on sample services.</p>
+      <p><a href="/projects/jenkins-deployment-orchestrator/">How the orchestrator works</a></p>
+    </div>
+  </div>
+  <form class="sim" id="sim">
+    <div class="controls">
+      <fieldset><legend>Environment</legend>
+        <label><input type="radio" name="env" value="staging" checked> <span>Staging <small>Kubernetes</small></span></label>
+        <label><input type="radio" name="env" value="development"> <span>Development <small>on-premises</small></span></label>
+      </fieldset>
+      <fieldset><legend>Services</legend>
+        <label><input type="checkbox" name="svc" value="example-api" checked> <span>example-api</span></label>
+        <label><input type="checkbox" name="svc" value="example-worker" checked> <span>example-worker</span></label>
+        <label><input type="checkbox" name="svc" value="example-web" checked> <span>example-web</span></label>
+      </fieldset>
+      <fieldset><legend>What if</legend>
+        <label><input type="checkbox" name="fail"> <span>The worker build fails</span></label>
+        <label><input type="checkbox" name="force"> <span>Force deploy is on</span></label>
+        <label><input type="checkbox" name="dry"> <span>It is a dry run</span></label>
+      </fieldset>
+      <button class="button" type="submit">Run the pipeline</button>
+    </div>
+    <div class="output">
+      <ol class="stages" id="stages"></ol>
+      <p class="result" id="result" role="status">Pick your options, then run it.</p>
+      <pre id="log" tabindex="0" aria-label="Pipeline log"></pre>
+    </div>
+  </form>
+  <p class="note">A simulation. Nothing is built or deployed.</p>
+</section>
+
+<section class="wrap work big-left">
+  <a class="shot" href="/projects/terraform-argocd-provisioning/"><img src="/img/terraform-argocd.webp" srcset="/img/terraform-argocd-840.webp 840w, /img/terraform-argocd.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Concept diagram: GitHub to Jenkins to Terraform to ArgoCD to Kubernetes"></a>
+  <div>
+    <h2>ArgoCD applications, created by Terraform</h2>
+    <p>Nobody clicks through the ArgoCD screens. Jenkins plans the change, applies that exact plan, and keeps separate state for each project.</p>
+    <p>Destroy needs a second, explicit confirmation. Without it, the job stops before Terraform starts.</p>
+    <p><a href="/projects/terraform-argocd-provisioning/">Read about the provisioning</a></p>
+  </div>
+</section>
+
+<section class="wrap work stacked">
+  <div class="lead">
+    <h2>A log agent on a strict budget</h2>
+    <div>
+      <p>Ansible installs Grafana Alloy on Linux hosts and ships their logs to Loki. The agent gets hard limits, so it can't starve the application it watches.</p>
+      <p><a href="/projects/observability-infrastructure-automation/">Read about the log pipeline</a></p>
+    </div>
+  </div>
+  <dl class="limits">
+    <div><dt>Memory</dt><dd>256 MB</dd></div>
+    <div><dt>CPU</dt><dd>20%</dd></div>
+    <div><dt>Tasks</dt><dd>128</dd></div>
+    <div><dt>One log line</dt><dd>256 KiB</dd></div>
+  </dl>
+  <a class="shot" href="/projects/observability-infrastructure-automation/"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="92vw" width="1536" height="1024" loading="lazy" alt="Reference architecture: applications send telemetry to Grafana Alloy, which feeds Prometheus, Loki and Tempo, shown in Grafana"></a>
+</section>
+
+<section class="deck">
+  <div class="wrap lead">
+    <h2>EdgeDeck, a control panel for Linux desktops</h2>
+    <div>
+      <p>My open source side project. It turns a spare screen into a panel for system stats, servers and AWS, with 23 plugins. I steer, test and review it; most of the code is written with Claude Code.</p>
+      <p class="links"><a href="https://edgedeck.karaborg.com/demo/">Open the live demo</a> <a href="/projects/edgedeck/">How it's built</a></p>
+    </div>
+  </div>
+  <div class="panel" id="deck">
+    <picture class="screen"><source media="(max-width: 700px)" srcset="/img/edgedeck-aws-1600.webp"><img src="/img/edgedeck-aws.webp" width="2560" height="720" loading="lazy" alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances"></picture>
+    <div class="wrap picks" role="group" aria-label="Choose what the panel shows">
+      <button type="button" aria-pressed="true" data-img="aws" data-alt="EdgeDeck showing a sample AWS network: load balancer, public and private subnets and EC2 instances">AWS network</button>
+      <button type="button" aria-pressed="false" data-img="servers" data-alt="EdgeDeck showing CPU, memory and disk of three sample servers">Servers</button>
+      <button type="button" aria-pressed="false" data-img="pihole" data-alt="EdgeDeck showing Pi-hole queries and blocked domains, sample data">Pi-hole</button>
+      <button type="button" aria-pressed="false" data-img="claude" data-alt="EdgeDeck showing Claude Code sessions, sample data">Claude Code</button>
+      <button type="button" aria-pressed="false" data-img="panel" data-alt="EdgeDeck main view: clock, weather, CPU, GPU, memory and media">Main view</button>
+      <span>Screenshots with sample data</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap work big-right">
+  <div>
+    <h2>A private home network from one script</h2>
+    <p>Pi-hole filters DNS, Unbound resolves it without a third-party resolver, and WireGuard lets you in from outside. It runs on a Raspberry Pi 5 or an x86 machine.</p>
+    <p>The installer creates the keys and passwords on the machine itself. The VPN starts with zero clients.</p>
+    <p><a href="/projects/homelab-network-stack/">Read about the homelab</a></p>
+  </div>
+  <a class="shot" href="/projects/homelab-network-stack/"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="(max-width: 900px) 92vw, 60vw" width="1672" height="941" loading="lazy" alt="Overview of the homelab stack: Docker Compose, Pi-hole, Unbound and WireGuard"></a>
+</section>
+
+<div class="dawn" aria-hidden="true"></div>
+
+<div class="day">
+<section class="wrap jobs" id="experience">
+  <h2>Where I've worked</h2>
+  <ol>
+    <li>
+      <div><h3>Etiya</h3><p>Senior DevOps Specialist</p><p class="when">Mar 2025 – Dec 2026</p></div>
+      <ul>
+        <li>Designed the central Jenkins pipeline for parallel builds and deployments, on AWS-hosted Kubernetes and on-premises.</li>
+        <li>Managed ArgoCD applications and Grafana dashboards, alerts and policies as code with Terraform.</li>
+        <li>Built and maintained metrics, logs, traces and profiling with Prometheus, Loki, Tempo, Pyroscope and OpenTelemetry.</li>
+        <li>Owned the container image lifecycle: AMD64 and ARM64 builds, Harbor, transfer to ECR, and CVE fixes from Wiz.</li>
+        <li>Led incident investigations across application, network, authentication and storage.</li>
+      </ul>
+    </li>
+    <li>
+      <div><h3>Turkish Airlines, Turkish Technology</h3><p>Senior Site Reliability Engineer</p><p class="when">Jul 2024 – Mar 2025</p></div>
+      <ul>
+        <li>Managed Apache Kafka for high-throughput production data, including consumer lag monitoring.</li>
+        <li>Supported critical systems through incidents and root cause analysis with Prometheus, Grafana and Dynatrace.</li>
+      </ul>
+    </li>
+    <li>
+      <div><h3>Turkcell, Paycell</h3><p>Senior System Engineer</p><p class="when">Jan 2023 – Jun 2024</p></div>
+      <ul>
+        <li>Replaced commercial monitoring features with InfluxDB and Python, which reduced tooling costs.</li>
+        <li>Automated operational work with Jenkins and internal tools.</li>
+      </ul>
+    </li>
+    <li>
+      <div><h3>i2i Systems</h3><p>QA Specialist / DevOps Engineer</p><p class="when">Jan 2020 – Jan 2023</p></div>
+      <ul>
+        <li>Built CI/CD pipelines and Bash automation for Kafka and production operations.</li>
+        <li>Introduced Prometheus and Grafana monitoring.</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="edu">Bachelor's degree in Software Engineering, Bahçeşehir University, 2019. Turkish (native), English (professional).</p>
+</section>
+
+<section class="wrap tools" id="tools">
+  <h2>What I work with</h2>
+  <dl>
+    <div><dt>Platform</dt><dd>Kubernetes, OpenShift, Docker, Helm, AWS, Linux, Nginx, TLS/PKI</dd></div>
+    <div><dt>Delivery</dt><dd>Jenkins shared libraries, Groovy, ArgoCD, Git</dd></div>
+    <div><dt>Automation</dt><dd>Terraform, Ansible, Bash, Python</dd></div>
+    <div><dt>Observability</dt><dd>Prometheus, Grafana, Loki, Tempo, Pyroscope, Alloy, OpenTelemetry, OpenSearch, Elasticsearch, Dynatrace</dd></div>
+    <div><dt>Images and access</dt><dd>Harbor, AWS ECR, multi-arch builds, Wiz, Keycloak, OAuth2/OIDC</dd></div>
+    <div><dt>Data and messaging</dt><dd>Apache Kafka, Apache Flink, ActiveMQ Artemis, Redis, PostgreSQL</dd></div>
+  </dl>
+</section>
+
+<section class="wrap earlier">
+  <h2>Earlier experiments</h2>
+  <ul>
+    <li><a href="https://github.com/Karaborg/k8s-charts">k8s-charts</a><p>A local Kind cluster with ingress, MongoDB, Prometheus and Grafana, all set through Helm values. 2025</p></li>
+    <li><a href="https://github.com/Karaborg/monitoring-playground">monitoring-playground</a><p>Currency data through Kafka into InfluxDB, OpenSearch and Grafana, to practise on. 2024</p></li>
+    <li><a href="https://github.com/Karaborg/ApacheFlink-Kafka-Postgre">ApacheFlink-Kafka-Postgre</a><p>Kafka, Flink and PostgreSQL wired together to try out streaming. 2023</p></li>
+    <li><a href="https://github.com/Karaborg/SmartRoom">SmartRoom</a><p>A Raspberry Pi, a relay board and Node.js to switch things in a room. 2020</p></li>
+  </ul>
+  <p><a href="https://github.com/Karaborg?tab=repositories">All repositories on GitHub</a></p>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2>Need someone to run your platform?</h2>
+  <p>Write to me about platform, DevOps or cloud roles.</p>
+  <!-- contact -->
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/furkancirit/">Message me on LinkedIn</a> <a href="https://github.com/Karaborg">See my GitHub</a></p>
+</section>
+</div>

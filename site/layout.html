@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://karaborg.com/img/share.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#041a3d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={{v}}">
+<script src="/site.js?v={{v}}" defer></script>
+</head>
+<body class="{{kind}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="/">Furkan Cırıt</a>
+  <nav aria-label="Main">
+    <a href="{{home}}#projects">Projects</a>
+    <a href="{{home}}#experience">Experience</a>
+    <a href="{{home}}#tools">Tools</a>
+    <a href="{{home}}#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+{{body}}
+</main>
+</body>
+</html>

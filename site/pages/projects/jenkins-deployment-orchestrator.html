@@ -1,0 +1,45 @@
+title: Jenkins Deployment Orchestrator, Furkan Cırıt
+description: One Jenkins job that builds, publishes, deploys and checks many services, set up in YAML.
+---
+<article>
+<header class="wrap case">
+  <h1>Jenkins Deployment Orchestrator</h1>
+  <p class="intro">One Jenkins job that builds, publishes, deploys and checks many services. Which services, and where they go, is all YAML.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/jenkins-deployment-orchestrator">View the code</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/orchestrator.webp"><img src="/img/orchestrator.webp" srcset="/img/orchestrator-840.webp 840w, /img/orchestrator.webp 1672w" sizes="92vw" width="1672" height="941" alt="Workflow: service selection, build, container images, Helm update, ArgoCD, then Kubernetes or on-premises"></a>
+  <figcaption>The route from picking services to a running deployment.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Built with</dt><dd>Jenkins, Groovy, Helm, ArgoCD</dd></div>
+  <div><dt>Size</dt><dd>18 Groovy files, about 4,800 lines</dd></div>
+  <div><dt>Status</dt><dd>Public reference version with sample configuration</dd></div>
+</dl>
+<div class="prose">
+<h2>The problem</h2>
+<p>Releasing several services usually means several jobs, run in the right order by someone who remembers it. Here one job asks for an environment and a list of services, and works out the rest.</p>
+<h2>What it decides for you</h2>
+<ul>
+<li><strong>Builds run in parallel,</strong> so services don't wait for each other.</li>
+<li><strong>A failed build stops the release.</strong> With force deploy on, only the failed service is dropped and the healthy ones continue.</li>
+<li><strong>The environment picks the route.</strong> Kubernetes targets get a Helm values update and an ArgoCD sync. On-premises targets run their own deploy jobs.</li>
+<li><strong>A dry run still checks something.</strong> For Kubernetes it confirms the Helm repository, branch and chart files exist, and changes nothing.</li>
+<li><strong>A sync is not the end.</strong> The job compares the image tag in ArgoCD with the one it meant to deploy, then checks health.</li>
+</ul>
+<h2>Adding a service</h2>
+<p>A service is a few lines in the catalogue, not new Groovy code:</p>
+<pre><code>services:
+  SERVICE_API:
+    displayName: API service
+    imageName: example-api
+    type: backend
+    configurationTarget: api</code></pre>
+<h2>What isn't there yet</h2>
+<p>Tag and health checks work for ArgoCD targets only. For on-premises targets they are still placeholders.</p>
+<p><a href="/#projects">Run the simulation</a> to see these rules in action.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="More projects"><a href="/projects/terraform-argocd-provisioning/">Next: Terraform ArgoCD Provisioning</a> <a href="/#projects">All projects</a></nav>
