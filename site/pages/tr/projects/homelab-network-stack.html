@@ -1,0 +1,39 @@
+title: Homelab Network Stack, Furkan Cırıt
+description: Küçük bir makinede Pi-hole, Unbound ve WireGuard, tek script ile kuruluyor.
+---
+<article>
+<header class="wrap case">
+  <h1>Homelab Network Stack</h1>
+  <p class="intro">Özel DNS, reklam engelleme ve ev ağınıza VPN. Hepsi küçük bir makinede, tek script ile kuruluyor.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/homelab-network-stack">Kodu inceleyin</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/homelab.webp"><img src="/img/homelab.webp" srcset="/img/homelab-840.webp 840w, /img/homelab.webp 1672w" sizes="92vw" width="1672" height="941" alt="Genel bakış: Docker Compose, Pi-hole, Unbound ve WireGuard, cihazların bunlara nasıl eriştiği"></a>
+  <figcaption>Evdeki ve VPN'deki cihazlar aynı filtrelenmiş DNS'i kullanıyor.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Kullanılanlar</dt><dd>Docker Compose, Bash, Pi-hole, Unbound, WireGuard</dd></div>
+  <div><dt>Çalıştığı yerler</dt><dd>Raspberry Pi 5, ARM64 ve x86_64</dd></div>
+  <div><dt>Servisler</dt><dd>3 container</dd></div>
+</dl>
+<div class="prose">
+<h2>Sorun</h2>
+<p>Bu araçları tek tek kurarsanız her birini ayrı ayarlamanız gerekir. Burada tek script konfigürasyonu yazıyor, üçünü de başlatıyor ve engelleme listelerini yüklüyor.</p>
+<pre><code>git clone https://github.com/Karaborg/homelab-network-stack.git
+cd homelab-network-stack
+./scripts/install.sh</code></pre>
+<h2>Önemli ayrıntılar</h2>
+<ul>
+<li><strong>DNS sırayla başlıyor.</strong> Pi-hole, Unbound health check'i geçene kadar bekliyor.</li>
+<li><strong>Unbound Docker'ın içinde kalıyor.</strong> Hiçbir portu dışarı açılmıyor.</li>
+<li><strong>Secret'lar makinede üretiliyor</strong> ve Git'e girmiyor.</li>
+<li><strong>Telefon eklemek VPN'i yeniden başlatmıyor.</strong> Peer'lar çalışırken ekleniyor; qrencode kuruluysa okutmanız için QR kod çıkıyor.</li>
+<li><strong>Güncelleme önce backup alıyor,</strong> sonra pull ve restart yapıp health check çalıştırıyor.</li>
+</ul>
+<h2>Mevcut Pi-hole'unuzun yanında deneyin</h2>
+<p>Portlar değiştirilebiliyor, yani kullandığınız kuruluma dokunmadan deneyebilirsiniz.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Diğer projeler"><a href="/tr/projects/jenkins-deployment-orchestrator/">Sıradaki: Jenkins Deployment Orchestrator</a> <a href="/tr/#projects">Tüm projeler</a></nav>

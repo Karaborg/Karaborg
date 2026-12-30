@@ -1,0 +1,45 @@
+title: Terraform ArgoCD Provisioning, Furkan Cırıt
+description: Terraform ile tanımlanan ve korumalı bir Jenkins pipeline'ı üzerinden apply edilen ArgoCD application'ları.
+---
+<article>
+<header class="wrap case">
+  <h1>Terraform ArgoCD Provisioning</h1>
+  <p class="intro">Terraform ile tanımlanan ArgoCD application'ları. Plan, apply ve korumalı destroy adımları olan bir Jenkins job'ı ile oluşturuluyorlar.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/terraform-argocd-provisioning">Kodu inceleyin</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/terraform-argocd.webp"><img src="/img/terraform-argocd.webp" srcset="/img/terraform-argocd-840.webp 840w, /img/terraform-argocd.webp 1672w" sizes="92vw" width="1672" height="941" alt="Konsept şeması: GitHub, Jenkins, Terraform, ArgoCD ve Kubernetes cluster'ları"></a>
+  <figcaption>GitOps'un genel resmi. Bu repo, içindeki ArgoCD Application bölümünü hayata geçiriyor.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Kullanılanlar</dt><dd>Terraform, Jenkins, ArgoCD, Helm</dd></div>
+  <div><dt>Ortamlar</dt><dd>Development, staging, production</dd></div>
+  <div><dt>Lisans</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Sorun</h2>
+<p>ArgoCD ekranlarında elle oluşturulan application'ları review etmek, tekrarlamak ya da ortamlar arasında karşılaştırmak zor. Kod olunca üçü de kolay.</p>
+<h2>Tek resource, istediğiniz kadar application</h2>
+<p>Jenkins seçilen servisleri bir map'e çeviriyor, Terraform da bu map üzerinde dönüyor:</p>
+<pre><code>resource "argocd_application" "applications" {
+  for_each = var.applications
+
+  metadata {
+    name = each.key
+  }
+  ...
+}</code></pre>
+<h2>Koyduğum korumalar</h2>
+<ul>
+<li><strong>Apply, kaydedilmiş planı çalıştırıyor:</strong> yeni bir plan değil, aynı build'de alınan plan.</li>
+<li><strong>Destroy ayrı bir yol.</strong> Ayrıca onay istiyor; onay yoksa job, Terraform başlamadan hata verip duruyor.</li>
+<li><strong>State her proje için ayrı</strong> ve Jenkins workspace'inin dışında tutuluyor, yani workspace temizliği onu silemiyor.</li>
+<li><strong>Credential'lar çalışma anında</strong> Jenkins'ten geliyor. Plan dosyaları ve üretilen girdiler her build'den sonra siliniyor.</li>
+</ul>
+<h2>Henüz olmayanlar</h2>
+<p>State yerel kalıcı storage'da duruyor; remote backend ve locking yok. High availability bir Jenkins için ortak bir backend gerekir. Bu ve pull request'ler için CI kontrolleri roadmap'te.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Diğer projeler"><a href="/tr/projects/observability-infrastructure-automation/">Sıradaki: Observability Infrastructure Automation</a> <a href="/tr/#projects">Tüm projeler</a></nav>

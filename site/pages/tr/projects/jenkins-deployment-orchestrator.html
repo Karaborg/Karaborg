@@ -1,0 +1,45 @@
+title: Jenkins Deployment Orchestrator, Furkan Cırıt
+description: Birçok servisi build, publish ve deploy edip kontrol eden, YAML ile ayarlanan tek bir Jenkins job'ı.
+---
+<article>
+<header class="wrap case">
+  <h1>Jenkins Deployment Orchestrator</h1>
+  <p class="intro">Birçok servisi build, publish ve deploy edip kontrol eden tek bir Jenkins job'ı. Hangi servislerin nereye gideceği tamamen YAML'da.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/jenkins-deployment-orchestrator">Kodu inceleyin</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/orchestrator.webp"><img src="/img/orchestrator.webp" srcset="/img/orchestrator-840.webp 840w, /img/orchestrator.webp 1672w" sizes="92vw" width="1672" height="941" alt="İş akışı: servis seçimi, build, container image, Helm güncellemesi, ArgoCD, ardından Kubernetes ya da on-premises"></a>
+  <figcaption>Servis seçiminden çalışan deployment'a giden yol.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Kullanılanlar</dt><dd>Jenkins, Groovy, Helm, ArgoCD</dd></div>
+  <div><dt>Boyut</dt><dd>18 Groovy dosyası, yaklaşık 4.800 satır</dd></div>
+  <div><dt>Durum</dt><dd>Örnek konfigürasyonlu, herkese açık referans sürüm</dd></div>
+</dl>
+<div class="prose">
+<h2>Sorun</h2>
+<p>Birkaç servisi release etmek genelde birkaç job demek; doğru sırayı da birinin aklında tutması gerekir. Burada tek job ortamı ve servis listesini soruyor, gerisini kendisi çözüyor.</p>
+<h2>Sizin yerinize verdiği kararlar</h2>
+<ul>
+<li><strong>Build'ler paralel çalışıyor,</strong> servisler birbirini beklemiyor.</li>
+<li><strong>Başarısız bir build release'i durduruyor.</strong> Force deploy açıksa yalnızca o servis eleniyor, sağlam olanlar devam ediyor.</li>
+<li><strong>Yolu ortam belirliyor.</strong> Kubernetes hedeflerinde Helm values güncelleniyor ve ArgoCD sync çalışıyor. On-premises hedefler kendi deploy job'larını çalıştırıyor.</li>
+<li><strong>Dry run da bir şeyi kontrol ediyor.</strong> Kubernetes için Helm repository, branch ve chart dosyalarının var olduğunu doğruluyor, hiçbir şeyi değiştirmiyor.</li>
+<li><strong>İş sync ile bitmiyor.</strong> Job, ArgoCD'deki image tag'ini deploy etmek istediğiyle karşılaştırıyor, sonra health check yapıyor.</li>
+</ul>
+<h2>Servis eklemek</h2>
+<p>Yeni bir servis için Groovy kodu yazmak gerekmiyor, katalogda birkaç satır yetiyor:</p>
+<pre><code>services:
+  SERVICE_API:
+    displayName: API service
+    imageName: example-api
+    type: backend
+    configurationTarget: api</code></pre>
+<h2>Henüz olmayanlar</h2>
+<p>Tag check ve health check yalnızca ArgoCD hedeflerinde çalışıyor. On-premises hedefler için henüz placeholder durumundalar.</p>
+<p>Bu kuralları çalışırken görmek için <a href="/tr/#pipeline">simülasyonu deneyin</a>.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Diğer projeler"><a href="/tr/projects/terraform-argocd-provisioning/">Sıradaki: Terraform ArgoCD Provisioning</a> <a href="/tr/#projects">Tüm projeler</a></nav>

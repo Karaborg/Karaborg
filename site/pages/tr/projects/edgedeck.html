@@ -1,0 +1,41 @@
+title: EdgeDeck, Furkan Cırıt
+description: Linux masaüstü için açık kaynak bir kontrol paneli: 23 plugin ve sandbox'lı bir tasarım.
+---
+<article>
+<header class="wrap case">
+  <h1>EdgeDeck</h1>
+  <p class="intro">Linux için açık kaynak bir kontrol paneli. Dokunmatik bir ekranı ya da boştaki bir monitörü sistem bilgileri, medya, sunucular ve kısayollar için bir panele dönüştürüyor.</p>
+  <p class="links"><a class="button" href="https://edgedeck.karaborg.com/tr/">edgedeck.karaborg.com'a gidin</a> <a href="https://edgedeck.karaborg.com/demo/">Canlı demoyu açın</a> <a href="https://github.com/Karaborg/edgedeck">Kodu inceleyin</a></p>
+</header>
+<figure class="wrap">
+  <a class="screen" href="/img/edgedeck-panel.webp"><picture><source media="(max-width: 700px)" srcset="/img/edgedeck-panel-1600.webp"><img src="/img/edgedeck-panel.webp" width="2560" height="720" alt="EdgeDeck ana görünümü: saat, hava durumu, CPU, GPU, bellek, medya ve hızlı işlemler"></picture></a>
+  <figcaption>Geniş ekranda ana görünüm, örnek veriyle.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Kullanılanlar</dt><dd>Python, GTK 4, WebKitGTK, Flatpak</dd></div>
+  <div><dt>Plugin'ler</dt><dd>23 tanesi hazır, yenisini yazmak için rehber var</dd></div>
+  <div><dt>Kurulum</dt><dd>Flatpak, ücretsiz indirme</dd></div>
+  <div><dt>Lisans</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Ne için</h2>
+<p>Uzun ve alçak bir dokunmatik ekran olan Corsair Xeneon Edge için yapıldı, ama her ikinci monitörde çalışıyor. Yerleşim ekranın şekline uyuyor.</p>
+<h2>Kendi sitesi</h2>
+<p><a href="https://edgedeck.karaborg.com/tr/">edgedeck.karaborg.com</a> gerçek paneli örnek veriyle tarayıcıda çalıştırıyor; hiçbir şey kurmadan 23 plugin'in hepsini deneyebilirsiniz. İndirme bağlantısı ve kurulum adımları da orada, Türkçe ve İngilizce.</p>
+<h2>Yapısı</h2>
+<p>Paneli bir Flatpak uygulaması çiziyor. Yalnızca standart kütüphaneyi kullanan küçük bir Python servisi sensörleri okuyor ve host üzerindeki işlemleri çalıştırıyor.</p>
+<ul>
+<li><strong>Servis yalnızca kendi makinenizden gelen istekleri kabul ediyor</strong> ve her işlem için, her açılışta yeniden üretilen bir token gerekiyor.</li>
+<li><strong>Plugin'ler sandbox'lı frame'lerde çalışıyor</strong> ve yalnızca kendi backend'lerine erişebiliyor.</li>
+<li><strong>Güncellemeler SHA-256 checksum ile doğrulanıyor.</strong> Checksum'ı olmayan bir release kurulmuyor.</li>
+<li><strong>GitHub Actions servisi test ediyor,</strong> hem de beş Linux dağıtımının Python sürümlerinde.</li>
+</ul>
+<h2>AWS plugin'i</h2>
+<p>Bir region'ın canlı haritasını çiziyor: network'ler, subnet'ler, instance'lar, load balancer'lar ve security group'lara göre kimin kime erişebildiği. Varsayılan olarak read-only çalışıyor. AWS isteklerini kendisi imzaladığı için AWS CLI gerekmiyor.</p>
+<h2>AI ile, açıkça</h2>
+<p>Kodun, testlerin ve dokümanların çoğunu Claude Code yazdı. Neyin ekleneceğine ben karar veriyor, gerçek donanımda deniyor ve review ediyorum.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Diğer projeler"><a href="/tr/projects/homelab-network-stack/">Sıradaki: Homelab Network Stack</a> <a href="/tr/#projects">Tüm projeler</a></nav>

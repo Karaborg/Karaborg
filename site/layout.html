@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,12 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{en}}">
+<link rel="alternate" hreflang="tr" href="{{tr}}">
+<link rel="alternate" hreflang="x-default" href="{{en}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
+<meta property="og:locale" content="{{locale}}">
 <meta property="og:url" content="{{url}}">
 <meta property="og:image" content="https://karaborg.com/img/share.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,19 +23,20 @@
 <script src="/site.js?v={{v}}" defer></script>
 </head>
 <body class="{{kind}}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{skip}}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">Furkan Cırıt</a>
-  <nav aria-label="Main">
-    <a href="{{home}}#projects">Projects</a>
-    <a href="{{home}}#experience">Experience</a>
-    <a href="{{home}}#tools">Tools</a>
-    <a href="{{home}}#contact">Contact</a>
+  <a class="brand" href="{{root}}">Furkan Cırıt</a>
+  <nav aria-label="{{menu}}">
+    <a href="{{home}}#projects">{{projects}}</a>
+    <a href="{{home}}#experience">{{experience}}</a>
+    <a href="{{home}}#tools">{{tools}}</a>
+    <a href="{{home}}#contact">{{contact}}</a>
+    <a class="lang" href="{{there}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{other_name}}" title="{{other_name}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.8 4.2 6 4.2 9.5s-1.2 6.7-4.2 9.5c-3-2.8-4.2-6-4.2-9.5S9 5.3 12 2.5z"/></svg><span>{{code}}</span></a>
   </nav>
 </div></header>
 <main id="main">
 {{body}}
 </main>
-<footer class="foot"><div class="wrap"><p>This site is static HTML, built and published by GitHub Actions. <a href="https://github.com/Karaborg/Karaborg/tree/main/site">See its source</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>{{footer}} <a href="https://github.com/Karaborg/Karaborg/tree/main/site">{{source}}</a></p></div></footer>
 </body>
 </html>

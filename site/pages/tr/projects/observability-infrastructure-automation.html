@@ -1,0 +1,43 @@
+title: Observability Infrastructure Automation, Furkan Cırıt
+description: Ansible, logları Loki'ye göndermek için Grafana Alloy'u kuruyor, Terraform da Grafana'yı yönetiyor.
+---
+<article>
+<header class="wrap case">
+  <h1>Observability Infrastructure Automation</h1>
+  <p class="intro">Ansible, logları Loki'ye göndermek için Grafana Alloy'u kuruyor. Terraform ise Grafana tarafını yönetiyor: dashboard'lar, alert'ler ve sessiz saatler.</p>
+  <p class="links"><a class="button" href="https://github.com/Karaborg/observability-infrastructure-automation">Kodu inceleyin</a></p>
+</header>
+<figure class="wrap">
+  <a href="/img/observability.webp"><img src="/img/observability.webp" srcset="/img/observability-840.webp 840w, /img/observability.webp 1536w" sizes="92vw" width="1536" height="1024" alt="Uygulamalar, Grafana Alloy, Prometheus, Loki, Tempo ve Grafana'dan oluşan referans mimari"></a>
+  <figcaption>Referans mimarinin tamamı. Bu repoda log akışı ve Grafana resource'ları hazır.</figcaption>
+</figure>
+<div class="wrap story">
+<dl class="facts">
+  <div><dt>Kullanılanlar</dt><dd>Ansible, Terraform, Grafana Alloy, Loki</dd></div>
+  <div><dt>Ortamlar</dt><dd>Development, staging, production</dd></div>
+  <div><dt>Lisans</dt><dd>MIT</dd></div>
+</dl>
+<div class="prose">
+<h2>Sorun</h2>
+<p>Log agent'ı, izlediği uygulamanın yanında çalışır. Agent kontrolden çıkarsa kesintiye monitoring'in kendisi yol açabilir. Bu yüzden buradaki agent'ın sınırları var.</p>
+<h2>Agent nasıl hafif kalıyor</h2>
+<ul>
+<li><strong>Sınırları systemd uyguluyor:</strong> varsayılan olarak 256 MB bellek, %20 CPU ve 128 task.</li>
+<li><strong>Her dosyayı sonundan okumaya başlıyor,</strong> ilk rollout'ta Loki eski loglarla dolmuyor.</li>
+<li><strong>Uzun satırlar 256 KiB'ta kesiliyor</strong> ve kesildikleri işaretleniyor.</li>
+<li><strong>Root olmadan çalışıyor.</strong> Root yalnızca servisi kurmak ve yönetmek için kullanılıyor.</li>
+</ul>
+<pre><code>[Service]
+User={{ monitoring_owner }}
+Restart=on-failure
+MemoryLimit={{ alloy_memory_limit }}
+CPUQuota={{ alloy_cpu_quota }}
+TasksMax={{ alloy_tasks_max }}</code></pre>
+<h2>İki araç, net bir sınır</h2>
+<p>Host'lar Ansible'ın, Grafana Terraform'un sorumluluğunda; yani bir dashboard değişikliği hiçbir sunucuya dokunmuyor. Sessiz saatler de kodda: availability alert'i İstanbul saatiyle 09.00–18.00 dışında ve hafta sonları susturuluyor.</p>
+<h2>Henüz olmayanlar</h2>
+<p>OpenTelemetry Java agent role'ü şimdilik iskelet halinde, Jenkins pipeline'ı ise planlanıyor. Loki, Prometheus, Tempo ve Grafana sunucularının önceden kurulu olması gerekiyor.</p>
+</div>
+</div>
+</article>
+<nav class="wrap next" aria-label="Diğer projeler"><a href="/tr/projects/edgedeck/">Sıradaki: EdgeDeck</a> <a href="/tr/#projects">Tüm projeler</a></nav>

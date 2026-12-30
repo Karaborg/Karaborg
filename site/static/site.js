@@ -1,3 +1,16 @@
+// Turkish text for what the script writes. Stage names and log lines stay in English, as in Jenkins.
+const TR = {
+  "stopped": "durdu", "failed": "başarısız", "one dropped": "biri elendi", "in parallel": "paralel", "skipped": "atlandı", "off here": "burada kapalı",
+  "check only": "yalnızca kontrol", "dry run": "dry run", "own jobs": "kendi job'ları", "not built yet": "henüz yok",
+  "Running…": "Çalışıyor…",
+  "Stopped: there is nothing to deploy. Select a service.": "Durdu: deploy edilecek bir şey yok. Bir servis seçin.",
+  "Stopped: one build failed, so nothing was deployed.": "Durdu: bir build başarısız oldu, hiçbir şey deploy edilmedi.",
+  "Nothing was deployed: the only selected service failed to build.": "Hiçbir şey deploy edilmedi: seçilen tek servisin build'i başarısız oldu.",
+  "Dry run finished. Nothing was deployed.": "Dry run bitti. Hiçbir şey deploy edilmedi.",
+  "Options changed. Run it again to see the result.": "Seçenekler değişti. Sonucu görmek için yeniden çalıştırın.",
+};
+const turkish = document.documentElement.lang === "tr", t = text => turkish && TR[text] || text;
+
 // The orchestrator's rules, taken from vars/masterDeploy.groovy: same stages, same conditions. Times are for show.
 const sim = document.getElementById("sim");
 if (sim) {
@@ -43,6 +56,10 @@ if (sim) {
       add("off", "not built yet", "On-prem tag check isn't implemented yet");
       add("off", "not built yet", "On-prem health check isn't implemented yet");
     }
+    if (turkish) {
+      const done = good.length === 3 ? "3 servisin tamamı" : good.join(" ve ");
+      return { steps, text: `${done} ${env} ortamına deploy edildi.${broken ? " Build'i başarısız olan worker dışarıda bırakıldı." : ""}` };
+    }
     const what = good.length === 3 ? "all 3 services" : good.join(" and ");
     return { steps, text: `Deployed ${what} to ${env}.${broken ? " The failed worker was left out." : ""}` };
   }
@@ -56,7 +73,7 @@ if (sim) {
   function reset(text) {
     current++;
     items.forEach(({ li, small }) => { li.className = ""; small.textContent = ""; });
-    log.textContent = ""; result.textContent = text; button.disabled = false;
+    log.textContent = ""; result.textContent = t(text); button.disabled = false;
   }
   function options() {
     const d = new FormData(sim);
@@ -72,11 +89,11 @@ if (sim) {
       li.className = "now";
       await wait(step.state === "off" ? 160 : 620);
       if (id !== current) return;
-      li.className = step.state; small.textContent = step.note;
+      li.className = step.state; small.textContent = t(step.note);
       log.textContent += `${i ? "\n" : ""}${STAGES[i]}\n${step.lines.map(l => `  ${l}\n`).join("")}`;
       if (!quick) log.scrollTop = log.scrollHeight;
     }
-    result.textContent = text; button.disabled = false;
+    result.textContent = t(text); button.disabled = false;
   }
   sim.addEventListener("submit", e => { e.preventDefault(); run(); });
   sim.addEventListener("change", () => reset("Options changed. Run it again to see the result."));
@@ -96,7 +113,7 @@ if (deck) {
   }));
 }
 
-const bar = document.querySelector(".top"), links = [...bar.querySelectorAll("nav a")];
+const bar = document.querySelector(".top"), links = [...bar.querySelectorAll("nav a:not(.lang)")], other = bar.querySelector(".lang");
 const solid = () => bar.classList.toggle("solid", scrollY > (document.body.classList.contains("home") ? innerHeight * .7 : 40));
 addEventListener("scroll", solid, { passive: true });
 solid();
@@ -107,6 +124,8 @@ if (document.body.classList.contains("home")) {
     for (const [a, el] of marks) if (el.getBoundingClientRect().top < innerHeight * .4) here = a;
     for (const a of links) a === here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
   };
+  // Switching language keeps the reader in the same section.
+  other.addEventListener("click", () => { other.hash = bar.querySelector("[aria-current]")?.hash ?? ""; });
   let queued = false;
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
   mark();
